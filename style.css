@@ -225,15 +225,20 @@ dialog.case::backdrop { background: transparent; }
   .chap .facts dt { font-size: 1.6rem; }
 }
 @media (max-width: 820px) {
-  .hero .title { left: var(--m); right: var(--m); bottom: calc(var(--m) + 56px); row-gap: 14px; }
+  .hero .title { left: var(--m); right: var(--m); bottom: calc(var(--m) + 24px); row-gap: 14px; }
   .hero .name { font-size: clamp(4.5rem, 24vw, 9rem); }
   .hero .sim { left: var(--m); right: var(--m); top: calc(var(--m) + 64px); width: auto; }
   .sim dl { grid-template-columns: auto auto; justify-content: start; margin-bottom: 10px; }
   .sim dl dt:not(:first-child), .sim dl dd:not(.big), .sim .w { display: none; }
   .sim dd.big { font-size: 2rem; text-align: left; }
   .sim .hint { max-width: 32ch; }
-  .hud .br { display: none; }
-  .chap { justify-content: flex-end; max-width: none; padding: 46vh var(--m) calc(var(--m) + 84px); background: linear-gradient(to bottom, transparent, var(--bg) 52%); }
+  /* phones: no blend over moving text; a soft fade behind the top bar, and the market status lives in the footer countdown */
+  .hud { mix-blend-mode: normal; }
+  .hud::before { content: ""; position: absolute; inset: 0 0 auto; height: 88px; background: linear-gradient(var(--bg) 45%, transparent); }
+  .hud .bl, .hud .br { display: none; }
+  .hud .tr { gap: 20px; }
+  .hud .tr a { padding-block: 10px; margin-block: -10px; }
+  .chap { justify-content: flex-end; max-width: none; padding: 46vh var(--m) calc(var(--m) + 32px); background: linear-gradient(to bottom, transparent, var(--bg) 52%); }
   .chap h3 { font-size: clamp(2.8rem, 13vw, 4.5rem); }
   tbody th { font-size: 1.35rem; }
   .talk .ring { width: 54vw; right: 2%; }
