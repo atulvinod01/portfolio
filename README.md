@@ -4,9 +4,9 @@ Personal site. Static HTML, CSS and JS, no build step.
 
 - `index.html`: markup and content
 - `style.css`: styles
-- `main.js`: 3D portfolio cloud, NSE clock/countdown, project previews and case studies, scroll motion
+- `main.js`: 3D portfolio cloud pinned behind the hero and project chapters, NSE clock/countdown, case studies, scroll motion
 
-Libraries load from CDNs: three.js, GSAP + ScrollTrigger, Lenis, Archivo from Google Fonts.
+Libraries load from CDNs: three.js, GSAP + ScrollTrigger, Lenis, EB Garamond and Archivo from Google Fonts.
 
 ## Run locally
 

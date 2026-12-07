@@ -17,32 +17,40 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
 <div class="loader" aria-hidden="true">
-  <div class="bar"></div>
-  <div class="count cond">0</div>
-  <div class="lbl">portfolios simulated<br>in your browser</div>
+  <div class="count serif">0</div>
+  <div class="lbl">portfolios simulated in your browser</div>
 </div>
 
-<div class="hud">
-  <div class="tl"><a href="#top">Atul Vinod</a><br><span style="opacity:.6">Analytics &amp; machine learning</span></div>
+<header class="hud">
+  <div class="tl"><a href="#top">Atul Vinod</a><br><span class="mute">Analytics &amp; machine learning</span></div>
   <nav class="tr" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div class="bl tnum" aria-live="off"><span class="dot" id="mk-dot"></span><span id="mk">NSE</span><br><span id="clock" style="opacity:.6">IST</span></div>
+  <div class="bl tnum" aria-live="off"><span class="dot" id="mk-dot"></span><span id="mk">NSE</span><br><span id="clock" class="mute">IST</span></div>
   <div class="br">Scroll</div>
-</div>
+</header>
 
 <main id="top">
+<div class="stage">
+  <div class="pin" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>
+    <span class="axis-l" id="ax-x">Volatility</span><span class="axis-l" id="ax-y">Return</span><span class="axis-l" id="ax-z">Diversification</span>
+    <span class="best-l" id="best-l">Best Sharpe</span>
+  </div>
+
   <section class="hero" aria-labelledby="name">
-    <h1 class="name cond" id="name" aria-label="Atul Vinod">Atul Vinod</h1>
-    <p class="intro">I build tools that turn market and business data into decisions. MBA, computer science, open to analytics roles.</p>
+    <div class="title">
+      <h1 class="name serif" id="name"><span class="l1">Atul</span> <span class="l2">Vinod</span></h1>
+      <p class="intro">I build tools that turn messy market and business data into a decision someone can defend in a meeting. Software by training, MBA in progress, looking for an analytics team to join.</p>
+    </div>
     <div class="sim">
       <dl>
-        <dt>Best Sharpe ratio</dt><dd class="big" id="o-s">0.00</dd>
+        <dt>Best Sharpe ratio</dt><dd class="big serif" id="o-s">0.00</dd>
         <dt>Return</dt><dd id="o-r">0%</dd>
         <dt>Volatility</dt><dd id="o-v">0%</dd>
         <dt>Portfolios</dt><dd id="o-n">0</dd>
@@ -51,28 +59,66 @@
       <button class="pill" id="rerun" type="button">Run again</button>
       <p class="hint">Drag the cloud to turn it. Each point is a random mix of Nifty 50, US equities, gold and bonds; returns are assumed.</p>
     </div>
-    <span class="axis-l" id="ax-x">Volatility</span><span class="axis-l" id="ax-y">Return</span><span class="axis-l" id="ax-z">Diversification</span>
-    <span class="best-l" id="best-l">Best Sharpe</span>
   </section>
 
-  <section class="work wrap" id="work" aria-labelledby="work-h">
-    <div class="sec-head"><h2 id="work-h">Selected work</h2><span>4 projects</span></div>
-    <ul class="index">
-      <li><button class="row" data-case="c-scan"><span class="t cond">Swing scanner</span><span class="m">Markets<br>Live system</span></button></li>
-      <li><button class="row" data-case="c-risk"><span class="t cond">Risk engine</span><span class="m">Fraud &amp; risk<br>Explainable ML</span></button></li>
-      <li><button class="row" data-case="c-port"><span class="t cond">Portfolio lab</span><span class="m">Portfolios<br>Monte Carlo</span></button></li>
-      <li><button class="row" data-case="c-ecom"><span class="t cond">Customer map</span><span class="m">E-commerce<br>Segmentation</span></button></li>
-    </ul>
+  <section class="work" id="work" aria-labelledby="work-h">
+    <h2 id="work-h" class="sr">Selected work, 4 projects</h2>
+
+    <article class="chap" aria-labelledby="w1">
+      <p class="kick"><span class="tnum">01 / 04</span>Markets, live system</p>
+      <h3 class="serif" id="w1">Swing scanner</h3>
+      <p class="lede">Every weekday at 16:30 IST it reads the Nifty 200 and picks up to three paper trades. When the market looks weak it picks none and keeps a watchlist instead. Knowing when to sit out is half the system.</p>
+      <dl class="facts">
+        <div><dt class="serif">2.0 reward to risk</dt><dd>The minimum for any published trade. Stops no wider than 8%, costs counted in.</dd></div>
+        <div><dt class="serif">About 40 seconds</dt><dd>To scan 192 of 200 symbols, in a test run on 27 Oct 2026 data.</dd></div>
+      </dl>
+      <div class="acts"><button class="pill" type="button" data-case="c-scan">Read the case study</button><a class="lnk" href="https://swing-scanner-ochre.vercel.app" target="_blank" rel="noopener">Live scanner</a></div>
+    </article>
+
+    <article class="chap" aria-labelledby="w2">
+      <p class="kick"><span class="tnum">02 / 04</span>Fraud &amp; risk, explainable ML</p>
+      <h3 class="serif" id="w2">Risk engine</h3>
+      <p class="lede">Fraud teams stop trusting scores they can't explain. This one shows its working: every alert arrives with the few reasons behind it, in plain words.</p>
+      <dl class="facts">
+        <div><dt class="serif">86% of fraud</dt><dd>Caught by reviewing the riskiest 2% of transactions, on held-out synthetic test data.</dd></div>
+        <div><dt class="serif">23% less exposed</dt><dd>Fraud money left exposed, compared with rules alone.</dd></div>
+      </dl>
+      <div class="acts"><button class="pill" type="button" data-case="c-risk">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source</a></div>
+    </article>
+
+    <article class="chap" aria-labelledby="w3">
+      <p class="kick"><span class="tnum">03 / 04</span>Portfolios, Monte Carlo</p>
+      <h3 class="serif" id="w3">Portfolio lab</h3>
+      <p class="lede">Thousands of random portfolios, priced live, to find the one that pays best for the risk it takes. The cloud next to this is a small version, running in your browser.</p>
+      <dl class="facts">
+        <div><dt class="serif">Sharpe <span id="o-s2">0.00</span></dt><dd>The best of 2,000 random mixes, simulated in your browser. The ring marks it.</dd></div>
+        <div><dt class="serif">Value at Risk</dt><dd>Reported for the winning portfolio, from live prices pulled with yfinance.</dd></div>
+      </dl>
+      <div class="acts"><button class="pill" type="button" data-case="c-port">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/Portfolio-Lab" target="_blank" rel="noopener">Source</a></div>
+    </article>
+
+    <article class="chap" aria-labelledby="w4">
+      <p class="kick"><span class="tnum">04 / 04</span>E-commerce, segmentation</p>
+      <h3 class="serif" id="w4">Customer map</h3>
+      <p class="lede">A pile of raw transactions, sorted into three lists: who to reward, who to win back and who to let go.</p>
+      <dl class="facts">
+        <div><dt class="serif">5,866 customers</dt><dd>Of a UK online retailer, scored 1 to 5 on recency, frequency and spend.</dd></div>
+        <div><dt class="serif">69% of revenue</dt><dd>Comes from Champions, a quarter of all customers.</dd></div>
+      </dl>
+      <div class="acts"><button class="pill" type="button" data-case="c-ecom">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/E-CommerceSalesAnalysis" target="_blank" rel="noopener">Source</a></div>
+    </article>
   </section>
+</div>
 
   <section class="about wrap" id="about" aria-labelledby="about-h">
-    <div class="sec-head"><h2 id="about-h">About</h2><span>MBA, B.Tech CS</span></div>
-    <p class="statement" id="statement">I started out writing software and moved toward the question software usually skips: what should we actually do with this number?</p>
+    <div class="sec-head"><h2 id="about-h">About</h2><span>Code first, then an MBA</span></div>
+    <p class="statement serif" id="statement">A model nobody acts on is just an opinion with decimals.</p>
     <div class="cols">
-      <p>I'm doing an MBA after a computer science degree, so I sit between the people who build models and the people who act on them. Most of my work is in finance: risk, portfolios and markets.</p>
-      <p>Right now I'm focused on machine learning in finance, and on making risk models readable by the people who sign off on them. Outside datasets, I read behavioural economics.</p>
-      <p>AWS Certified Cloud Practitioner. Microsoft Office Specialist, Excel. Google AI Essentials.</p>
+      <p>I learned to write software first, then went to business school to sit in the room where the numbers get used. Most of my time goes into translating between the two.</p>
+      <p>These days that means finance: risk, portfolios, markets. The hard part is rarely the model. It's the moment someone has to sign off on it, and either sees why it flagged something or quietly stops trusting it.</p>
+      <p>Off the clock I read behavioural economics, which mostly confirms that people and spreadsheets disagree for interesting reasons.</p>
     </div>
+    <p class="creds">For the forms that ask: AWS Certified Cloud Practitioner, Microsoft Office Specialist in Excel, Google AI Essentials.</p>
   </section>
 
   <section class="tools wrap" aria-labelledby="tools-h">
@@ -80,15 +126,15 @@
     <table>
       <thead><tr><td></td><th scope="col">Scanner</th><th scope="col">Risk</th><th scope="col">Portfolio</th><th scope="col">Customers</th></tr></thead>
       <tbody>
-        <tr><th scope="row" class="cond">Python</th><td><i aria-label="used"></i></td><td><i aria-label="used"></i></td><td><i aria-label="used"></i></td><td><i aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="cond">pandas</th><td><i aria-label="used"></i></td><td></td><td></td><td><i aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="cond">NumPy</th><td></td><td></td><td><i aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="cond">yfinance</th><td><i aria-label="used"></i></td><td></td><td><i aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="cond">scikit-learn</th><td></td><td><i aria-label="used"></i></td><td></td><td></td></tr>
-        <tr><th scope="row" class="cond">SHAP</th><td></td><td><i aria-label="used"></i></td><td></td><td></td></tr>
-        <tr><th scope="row" class="cond">SQL</th><td></td><td></td><td></td><td><i aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="cond">Streamlit</th><td></td><td><i aria-label="used"></i></td><td><i aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="cond">LLM APIs</th><td><i aria-label="used"></i></td><td></td><td></td><td></td></tr>
+        <tr><th scope="row" class="serif">Python</th><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td></tr>
+        <tr><th scope="row" class="serif">pandas</th><td><i role="img" aria-label="used"></i></td><td></td><td></td><td><i role="img" aria-label="used"></i></td></tr>
+        <tr><th scope="row" class="serif">NumPy</th><td></td><td></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
+        <tr><th scope="row" class="serif">yfinance</th><td><i role="img" aria-label="used"></i></td><td></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
+        <tr><th scope="row" class="serif">scikit-learn</th><td></td><td><i role="img" aria-label="used"></i></td><td></td><td></td></tr>
+        <tr><th scope="row" class="serif">SHAP</th><td></td><td><i role="img" aria-label="used"></i></td><td></td><td></td></tr>
+        <tr><th scope="row" class="serif">SQL</th><td></td><td></td><td></td><td><i role="img" aria-label="used"></i></td></tr>
+        <tr><th scope="row" class="serif">Streamlit</th><td></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
+        <tr><th scope="row" class="serif">LLM APIs</th><td><i role="img" aria-label="used"></i></td><td></td><td></td><td></td></tr>
       </tbody>
     </table>
     <p class="also">Also Seaborn, Matplotlib, Vercel, AWS, Git and Excel.</p>
@@ -96,9 +142,12 @@
 
   <section class="contact wrap" id="contact" aria-labelledby="contact-h">
     <div class="sec-head"><h2 id="contact-h">Contact</h2><span>Replies within a day</span></div>
-    <p class="big cond">Let's talk</p>
+    <div class="talk">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg>
+      <p class="big serif">Let’s talk</p>
+    </div>
     <div class="grid">
-      <a class="mail" href="mailto:atulvinod2001@gmail.com">atulvinod2001@gmail.com</a>
+      <a class="mail serif" href="mailto:atulvinod2001@gmail.com">atulvinod2001@gmail.com</a>
       <ul class="social">
         <li><a href="https://www.linkedin.com/in/atul-vinod-9083b5225" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/atulvinod01" target="_blank" rel="noopener">GitHub</a></li>
@@ -109,16 +158,14 @@
 
 <footer>
   <p class="end-l" id="cd-l">Next NSE open in</p>
-  <p class="end cond" id="cd" aria-hidden="true">00:00:00</p>
+  <p class="end serif" id="cd" aria-hidden="true">00:00:00</p>
   <div class="meta"><span>© 2026 Atul Vinod. NSE hours Mon to Fri, 09:15 to 15:30 IST; holidays not counted.</span><a href="#top">Back to top</a></div>
 </footer>
-
-<div class="preview" aria-hidden="true"><div class="open">Open</div><div class="pv v"></div></div>
 
 <!-- Case studies -->
 <dialog class="case" data-lenis-prevent id="c-scan" aria-labelledby="c-scan-h">
   <div class="top"><span>Markets, 2026</span><button class="x" type="button">Close</button></div>
-  <h3 class="cond" id="c-scan-h">Swing scanner</h3>
+  <h3 class="serif" id="c-scan-h">Swing scanner</h3>
   <p class="lede">Every weekday at 16:30 IST it scans the Nifty 200 and publishes up to three paper trades, or none when the market says no.</p>
   <div class="cols">
     <div>
@@ -155,7 +202,7 @@
 
 <dialog class="case" data-lenis-prevent id="c-risk" aria-labelledby="c-risk-h">
   <div class="top"><span>Fraud and risk</span><button class="x" type="button">Close</button></div>
-  <h3 class="cond" id="c-risk-h">Risk engine</h3>
+  <h3 class="serif" id="c-risk-h">Risk engine</h3>
   <p class="lede">A fraud detector that explains itself, so the people who act on an alert can see why it fired.</p>
   <div class="cols">
     <div>
@@ -169,21 +216,21 @@
       <a class="gh" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
     <div class="v">
-      <div class="flag"><span style="color:inherit">Transaction flagged</span><span>High risk</span></div>
+      <div class="flag"><span>Transaction flagged</span><span>High risk</span></div>
       <div class="drv" role="img" aria-label="Example risk drivers, largest first: amount versus history, new device, login location; account age lowers the risk.">
         <div><span>Amount vs. history</span><i style="width:92%"></i></div>
         <div><span>New device</span><i style="width:64%"></i></div>
         <div><span>Login location</span><i style="width:47%"></i></div>
         <div><span>Account age</span><i class="dn" style="width:22%"></i></div>
       </div>
-      <p class="cap">How a flagged case reads. Example case, not real data.</p>
+      <p class="cap">How a flagged case reads: solid bars raise the risk, outlined ones lower it. Example case, not real data.</p>
     </div>
   </div>
 </dialog>
 
 <dialog class="case" data-lenis-prevent id="c-port" aria-labelledby="c-port-h">
   <div class="top"><span>Portfolios</span><button class="x" type="button">Close</button></div>
-  <h3 class="cond" id="c-port-h">Portfolio lab</h3>
+  <h3 class="serif" id="c-port-h">Portfolio lab</h3>
   <p class="lede">A Monte Carlo engine that finds the best-Sharpe portfolio from live prices. The cloud on the home page is a small version of it.</p>
   <div class="cols">
     <div>
@@ -194,13 +241,13 @@
       <p class="stack">Python, NumPy, yfinance, Streamlit</p>
       <a class="gh" href="https://github.com/atulvinod01/Portfolio-Lab" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
-    <div class="v"><div id="mini"></div><p class="cap">The current home-page simulation, flattened: volatility across, return up, best Sharpe in orange.</p></div>
+    <div class="v"><div id="mini"></div><p class="cap">The current home-page simulation, flattened: volatility across, return up, best Sharpe ringed.</p></div>
   </div>
 </dialog>
 
 <dialog class="case" data-lenis-prevent id="c-ecom" aria-labelledby="c-ecom-h">
   <div class="top"><span>E-commerce</span><button class="x" type="button">Close</button></div>
-  <h3 class="cond" id="c-ecom-h">Customer map</h3>
+  <h3 class="serif" id="c-ecom-h">Customer map</h3>
   <p class="lede">Raw transactions turned into a list of who to reward, who to win back and who to let go.</p>
   <div class="cols">
     <div>
