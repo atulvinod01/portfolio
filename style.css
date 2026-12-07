@@ -132,12 +132,11 @@ section { position: relative; }
 
 /* about */
 .about { padding-top: clamp(140px, 18vw, 260px); }
-.statement { font-size: clamp(2.2rem, 5vw, 5rem); line-height: 1.04; letter-spacing: -.02em; max-width: 21ch; margin: 48px 0 clamp(56px, 8vw, 110px); }
+.statement { font-size: clamp(2.6rem, 6.4vw, 6.4rem); line-height: 1; letter-spacing: -.025em; max-width: 17ch; margin: 48px 0 clamp(56px, 8vw, 110px); }
 .statement .wd { display: inline-block; }
 .about .cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; font-size: 15px; }
-.about .cols p { grid-column: span 4; max-width: 42ch; }
-.about .cols p:first-child { grid-column: 5 / span 4; }
-.about .cols p:last-child { color: var(--mute); }
+.about .cols p { grid-column: span 4; max-width: 40ch; }
+.about .creds { margin-top: clamp(40px, 5vw, 64px); font-size: 13px; color: var(--mute); }
 
 /* toolkit */
 .tools { padding-top: clamp(120px, 14vw, 220px); }
@@ -240,7 +239,7 @@ dialog.case::backdrop { background: transparent; }
   .talk .ring { width: 54vw; right: 2%; }
   .case .cols, .contact .grid { grid-template-columns: 1fr; }
   .social { text-align: left; }
-  .about .cols p, .about .cols p:first-child { grid-column: 1 / -1; }
+  .about .cols p { grid-column: 1 / -1; }
   .v .drv div { grid-template-columns: 1fr; gap: 4px; }
   footer .meta { flex-direction: column; }
 }
