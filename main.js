@@ -177,6 +177,10 @@ function resize() {
   // fit the cloud's ~8.6-unit width on narrow screens
   camera.position.z = Math.max(12, 4.4 / (Math.tan(19 * Math.PI / 180) * camera.aspect));
   views = w < 820 ? VIEWS.narrow : VIEWS.wide;
+  // keep the hero cloud clear of the stats panel on mid widths, and the chapter cloud in the top band on narrow screens
+  const half = Math.tan(19 * Math.PI / 180) * camera.position.z;
+  VIEWS.wide[0].px = w < 1200 ? -.9 : .3;
+  VIEWS.narrow.slice(1).forEach(v => v.py = half * .4);
   cloud.material.size = .07 * camera.position.z / 12; best.material.size = .26 * camera.position.z / 12; // same on-screen size at any distance
   scene.fog.near = camera.position.z - 3; scene.fog.far = camera.position.z + 9; // depth fade relative to the camera
   camera.updateProjectionMatrix();
