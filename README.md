@@ -1,16 +1,12 @@
 # atulvinod.com
 
-Personal site. Static HTML, CSS and JS, no build step.
+Personal site. One static HTML file, no build step.
 
-- `index.html`: markup and content
-- `style.css`: styles
-- `main.js`: 3D portfolio cloud pinned behind the hero and project chapters, NSE clock/countdown, case studies, scroll motion
-
-Libraries load from CDNs: three.js, GSAP + ScrollTrigger, Lenis, EB Garamond and Archivo from Google Fonts.
+- `index.html`: markup, styles and script in one file
+- The figure behind the hero and project chapters is a 2D canvas particle field (no WebGL), re-forming into a moving figure for each project: the project network, RecoverOps, Vane, AgentDesk, the swing scanner, the risk engine and the Portfolio lab Monte Carlo cloud.
+- Libraries load from CDNs: GSAP + ScrollTrigger (cdnjs), Lenis (jsdelivr), Cormorant Garamond and Archivo from Google Fonts. The page works without them; only the type motion and smooth scroll are lost.
 
 ## Run locally
-
-`main.js` is an ES module, so open the site through a local server, not by double-clicking `index.html`:
 
     python3 -m http.server 8000
 
@@ -18,4 +14,6 @@ Then visit http://localhost:8000.
 
 ## Deploy
 
-Hosted on Vercel (project `portfolio`, team CB), domain `atulvinod.com` via Cloudflare DNS.
+Hosted on Vercel (project `portfolio`, team CB), domain `atulvinod.com` via Cloudflare DNS. Pushes to `main` deploy to production.
+
+The previous design (three.js portfolio cloud) is tagged `pre-redesign-2026-12-19`.

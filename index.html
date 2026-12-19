@@ -4,168 +4,385 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atul Vinod</title>
-<meta name="description" content="Atul Vinod builds tools that turn market and business data into decisions: a daily stock scanner, risk scoring, portfolio optimisation and customer analytics.">
+<meta name="description" content="Atul Vinod builds AI agents and automation: a multi-agent invoice workflow, a lead qualification agent, an agent workspace for macOS, and data work in markets and risk.">
 <meta property="og:title" content="Atul Vinod">
-<meta property="og:description" content="Tools that turn market and business data into decisions.">
+<meta property="og:description" content="AI agents and automation, and the data side: markets, risk and money.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atulvinod.com/">
 <link rel="canonical" href="https://atulvinod.com/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Atul Vinod","url":"https://atulvinod.com/",
- "description":"Analytics and machine learning, mostly in finance: risk, portfolios and markets.",
+ "description":"Builds AI agents and automation. MBA in Marketing and Business Analytics at Amrita School of Business.",
  "sameAs":["https://www.linkedin.com/in/atul-vinod-9083b5225","https://github.com/atulvinod01"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d12;--fg:#efe8dc;--mute:#9a958e;--dim:#4b4b50;--line:rgba(239,232,220,.12);--rose:#e6a28a;--glass:#8cc7bd;--dusk:#a9b3e6;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --m:clamp(16px,2.2vw,32px);
+  --out:cubic-bezier(.2,.8,.2,1);--ease:cubic-bezier(.7,0,.2,1);
+  --pin-h:max(100svh,560px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{color:var(--fg);font:400 16px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 var(--m);z-index:-1;pointer-events:none;border-right:1px solid rgba(239,232,220,.04);
+  background:radial-gradient(70% 60% at 70% 10%,rgba(84,96,140,.16),transparent 70%),linear-gradient(90deg,rgba(239,232,220,.04) 1px,transparent 1px) 0 0/calc(100% / 6) 100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--glass);outline-offset:4px}
+::selection{background:var(--glass);color:var(--bg)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.mute{color:var(--mute)}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sw{display:inline-block;white-space:nowrap}.sc{display:inline-block}
+
+.hud{position:fixed;inset:0;pointer-events:none;z-index:20;color:var(--fg);font-size:13px;line-height:1.4}
+.hud>*{position:absolute;pointer-events:auto}
+.hud .tl{top:var(--m);left:var(--m)}
+.hud .tl a{text-decoration:none;font-weight:600}
+.hud .tr{top:var(--m);right:var(--m);display:flex;gap:26px}
+.hud .tr a,.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--out)}
+.hud .tr a:hover,.ul:hover{background-size:100% 1px;color:var(--glass)}
+.hud .bl{bottom:var(--m);left:var(--m)}
+.hud .br{bottom:var(--m);right:var(--m)}
+
+.stage{position:relative}
+.pin{position:sticky;top:0;height:var(--pin-h);overflow:hidden;z-index:0}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+.pin canvas:active{cursor:grabbing}
+.lab{position:absolute;left:0;top:0;z-index:2;font-size:12.5px;line-height:1.2;color:var(--mute);white-space:nowrap;pointer-events:none;text-shadow:0 0 8px var(--bg),0 0 14px var(--bg);will-change:transform;display:none}
+.lab.c{translate:-50% -50%}.lab.l{translate:0 -50%}.lab.r{translate:-100% -50%}
+.lab.em{font:400 18px/1 var(--serif);color:var(--fg)}
+.lab.hot{color:var(--rose)}.lab.glass{color:var(--glass)}.lab.dusk{color:var(--dusk)}
+.lab.node{pointer-events:auto;font:400 17px/1 var(--serif);color:var(--fg);padding:10px 6px;margin:-10px -6px;text-decoration:none}
+.lab.node:hover{color:var(--glass)}.lab.node.da:hover{color:var(--dusk)}
+
+.hero{position:relative;height:var(--pin-h);margin-top:calc(-1 * var(--pin-h));z-index:2;pointer-events:none}
+.hero .title{position:absolute;left:calc(var(--m) + 4vw);bottom:max(11vh,calc(var(--m) + 64px));display:grid;row-gap:clamp(14px,2.4vh,24px);pointer-events:auto}
+.hero .name{font-size:clamp(4rem,min(11vw,20vh),11rem);line-height:.88;letter-spacing:-.025em;font-weight:300}
+.name .l1,.name .l2{display:block}
+.name .l1{padding-left:.95em}
+.hero .intro{font-size:14.5px;line-height:1.5;max-width:36ch}
+.hero .side{position:absolute;right:var(--m);top:15vh;width:min(250px,40vw);font-size:13px;color:var(--mute);pointer-events:auto}
+.hero .side b span{color:var(--glass)}.hero .side b{display:block;font:400 2.6rem/.95 var(--serif);color:var(--fg);margin-bottom:10px}
+.hero .side p+p{margin-top:10px}
+
+.work{position:relative;z-index:2;pointer-events:none}
+.chap{min-height:var(--pin-h);display:flex;flex-direction:column;justify-content:center;padding:14vh var(--m) 14vh calc(var(--m) + 4vw);max-width:calc(var(--m) + 4vw + 33rem)}
+.chap>*{pointer-events:auto}
+.chap h3{font-size:clamp(3rem,6.6vw,6.6rem);line-height:.92;letter-spacing:-.02em;margin-bottom:22px;font-weight:300}
+.chap .lede{font-size:15px;max-width:38ch;margin-bottom:clamp(26px,4.5vh,48px)}
+.chap .facts{display:grid;gap:clamp(16px,2.8vh,28px);margin-bottom:clamp(26px,4.5vh,44px)}
+.chap .facts dt{font:400 clamp(1.7rem,2.7vw,2.6rem)/1.05 var(--serif);margin-bottom:6px}
+.chap .facts dd{font-size:13px;color:var(--mute);max-width:40ch}
+.acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.lnk{font-size:14px;text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1px no-repeat;transition:background-size .45s var(--out)}
+.lnk:hover{color:var(--glass);background-size:0 1px;background-position:100% calc(100% - 8px)}
+.lnk.rose{color:var(--rose)}.lnk.rose:hover{color:var(--glass)}
+.act{min-height:70svh;justify-content:center}
+.act h3{font-size:clamp(2.6rem,5.6vw,5.4rem);max-width:13ch}
+.readout{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 22px;font-size:13px;margin-bottom:26px}
+.readout dt{color:var(--mute)}
+.readout dd{font-variant-numeric:tabular-nums}
+.readout dd.big{font:400 2.6rem/.9 var(--serif);color:var(--rose)}
+
+section{position:relative}
+.wrap{padding-inline:var(--m)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px;font-size:13px;color:var(--mute)}
+.sec-head h2{font-size:13px;font-weight:500;color:var(--fg)}
+
+.more{padding-top:clamp(120px,14vw,220px)}
+.it{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.it{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline}}
+.it h3{font:300 clamp(2rem,4vw,3.6rem)/1 var(--serif);transition:transform .6s var(--out),color .3s}
+.it:hover h3{transform:translateX(14px);color:var(--glass)}
+.it p{font-size:15px;max-width:56ch}
+.it p span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+
+.about{padding-top:clamp(140px,18vw,260px)}
+.statement{font-size:clamp(2.6rem,6.4vw,6.4rem);line-height:1;letter-spacing:-.025em;max-width:17ch;margin:48px 0 clamp(56px,8vw,110px);font-weight:300}
+.statement .wd{display:inline-block}
+.about .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;font-size:15px}
+.about .cols>*{grid-column:span 4;max-width:42ch}
+.about dl dt{font-weight:500}
+.about dl dd{color:var(--mute);margin-bottom:16px}
+.about .creds{margin-top:clamp(40px,5vw,64px);font-size:13px;color:var(--mute)}
+
+.tools{padding-top:clamp(120px,14vw,220px)}
+.tscroll{overflow-x:auto}
+table{width:100%;min-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-weight:400;color:var(--mute);font-size:13px;text-align:center}
+tbody th{font:400 clamp(1.4rem,2.8vw,2.6rem)/1 var(--serif);padding-block:12px}
+td{text-align:center;width:12%}
+td i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fg)}
+tbody tr>*{transition:opacity .35s var(--out)}
+tbody:hover tr>*{opacity:.3}
+tbody tr:hover>*{opacity:1}
+tbody tr:hover td i.ag{background:var(--glass)}tbody tr:hover td i.da{background:var(--dusk)}
+thead th.ag{color:var(--glass)}thead th.da{color:var(--dusk)}
+
+.contact{padding-top:clamp(140px,18vw,260px)}
+.talk{position:relative;margin:32px 0 clamp(40px,5vw,72px)}
+.talk svg{position:absolute;right:6%;top:50%;width:min(72vw,36rem);aspect-ratio:1;height:auto;translate:0 -50%;z-index:-1;overflow:visible}
+.talk circle{fill:none;stroke:var(--rose);stroke-width:.4;stroke-dasharray:308;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+.contact .big{position:relative;font-size:clamp(4.5rem,16vw,16rem);line-height:.9;letter-spacing:-.03em;padding-block:clamp(32px,6vw,96px);font-weight:300}
+.contact .grid{display:grid;grid-template-columns:8fr 4fr;gap:24px;align-items:end}
+.mail{font:400 clamp(1.6rem,4vw,3.8rem)/1.1 var(--serif);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .6s var(--out)}
+.mail:hover{background-size:100% 1px;color:var(--glass)}
+.social{list-style:none;font-size:16px;text-align:right}
+.social a{display:inline-block;padding:6px 0}
+footer{padding:clamp(120px,14vw,200px) var(--m) calc(var(--m) + 64px);overflow:hidden}
+footer .end-l{font-size:13px;color:var(--mute);margin-bottom:4px}
+footer .end{font-variant-numeric:lining-nums tabular-nums;font-size:29vw;line-height:.8;white-space:nowrap;margin-left:-.04em;letter-spacing:-.03em;font-weight:300}
+footer .meta{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin-top:24px}
+footer .meta a{color:var(--fg)}footer .end .s{color:var(--dusk)}
+
+dialog.case{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#0e1118;color:var(--fg);overflow-y:auto;overscroll-behavior:contain;padding:var(--m)}
+dialog.case[open]{animation:wipe .9s var(--ease) both}
+dialog.case::backdrop{background:transparent}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.case .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.case .x{font-size:14px;color:var(--fg);padding:10px 0}
+.case h3{font:300 clamp(3.4rem,11vw,11rem)/.9 var(--serif);letter-spacing:-.03em;margin:clamp(48px,10vh,120px) 0 clamp(28px,4vw,56px)}
+.case .lede{font:400 clamp(1.4rem,2.4vw,2.2rem)/1.2 var(--serif);max-width:34ch;margin-bottom:clamp(40px,6vw,80px)}
+.case .cols{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);align-items:start;padding-bottom:64px;font-size:15px}
+.case h4{font-size:13px;color:var(--mute);font-weight:400;margin:0 0 4px}
+.case .cols p{max-width:54ch;margin-bottom:24px}
+.case .rules{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-bottom:24px}
+.case .rules dt{color:var(--mute)}.case h4{color:var(--glass)!important}
+.case .stack{color:var(--mute);font-size:14px;margin-bottom:12px}
+.v{border:1px solid var(--line);padding:clamp(16px,2vw,28px);font-size:13px}
+.v .pipe{list-style:none;display:grid;gap:3px}
+.v .pipe li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;background:#151925}
+.v .pipe li span+span{color:var(--mute);text-align:right}
+.v .pipe li.out{background:var(--glass);color:var(--bg)}
+.v .pipe li.out span+span{color:var(--bg)}
+.v .cap{margin-top:10px;color:var(--mute);font-size:12.5px}
+.v .drv{display:grid;gap:10px}
+.v .drv div{display:grid;grid-template-columns:9.5rem 1fr;gap:10px;align-items:center}
+.v .drv i{display:block;height:18px;background:var(--rose)}
+.v .drv i.dn{background:none;border:1px solid var(--glass)}
+
+@media(max-height:720px) and (min-width:821px){
+  .chap{padding-block:9vh}.chap h3{font-size:clamp(2.6rem,5vw,4.4rem);margin-bottom:14px}.chap .facts{gap:14px}.chap .facts dt{font-size:1.6rem}
+}
+@media(max-width:820px){
+  .hero .title{left:var(--m);right:var(--m);bottom:calc(var(--m) + 24px);row-gap:14px}
+  .hero .name{font-size:clamp(4.4rem,23vw,9rem)}
+  .hero .side{display:none}
+  .hud::before{content:"";position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(var(--bg) 45%,transparent)}
+  .hud .bl,.hud .br{display:none}
+  .hud .tr{gap:18px}
+  .hud .tr a{padding-block:10px;margin-block:-10px}
+  .chap{justify-content:flex-end;max-width:none;padding:48vh var(--m) calc(var(--m) + 40px);background:linear-gradient(to bottom,transparent,var(--bg) 50%)}
+  .act{padding-top:40vh}
+  .chap h3{font-size:clamp(2.8rem,13vw,4.5rem)}
+  .chap .facts{grid-template-columns:1fr 1fr}
+  .case .cols,.contact .grid{grid-template-columns:1fr}
+  .social{text-align:left}
+  .about .cols>*{grid-column:1/-1}
+  .v .drv div{grid-template-columns:1fr;gap:4px}
+  footer .meta{flex-direction:column}
+  .lab.node,.lab.em{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){dialog.case[open]{animation:none}}
+</style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-
-<div class="loader" aria-hidden="true">
-  <div class="count serif">0</div>
-  <div class="lbl">portfolios simulated in your browser</div>
-</div>
-
 <header class="hud">
-  <div class="tl"><a href="#top">Atul Vinod</a><br><span class="mute">Analytics &amp; machine learning</span></div>
+  <div class="tl"><a href="#top">Atul Vinod</a><br><span class="mute">AI agents and automation</span></div>
   <nav class="tr" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div class="bl tnum" aria-live="off"><span class="dot" id="mk-dot"></span><span id="mk">NSE</span><br><span id="clock" class="mute">IST</span></div>
-  <div class="br">Scroll</div>
+  <div class="bl tnum"><span>Kollam, Kerala</span><br><span class="mute" id="clock">India Standard Time</span></div>
+  <div class="br mute">Drag the figure. Scroll for the work.</div>
 </header>
 
 <main id="top">
 <div class="stage">
-  <div class="pin" aria-hidden="true">
-    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>
-    <span class="axis-l" id="ax-x">Volatility</span><span class="axis-l" id="ax-y">Return</span><span class="axis-l" id="ax-z">Diversification</span>
-    <span class="best-l" id="best-l">Best Sharpe</span>
+  <div class="pin" id="pin">
+    <canvas id="cv" aria-hidden="true"></canvas>
   </div>
 
   <section class="hero" aria-labelledby="name">
     <div class="title">
       <h1 class="name serif" id="name"><span class="l1">Atul</span> <span class="l2">Vinod</span></h1>
-      <p class="intro">I build tools that turn messy market and business data into a decision someone can defend in a meeting. Software by training, MBA in progress, looking for an analytics team to join.</p>
+      <p class="intro">I build AI agents and automation that take over work people do by hand. Computer science first, now an MBA in Marketing and Business Analytics at Amrita School of Business. Looking for a technical role in AI and automation.</p>
     </div>
-    <div class="sim">
-      <dl>
-        <dt>Best Sharpe ratio</dt><dd class="big serif" id="o-s">0.00</dd>
-        <dt>Return</dt><dd id="o-r">0%</dd>
-        <dt>Volatility</dt><dd id="o-v">0%</dd>
-        <dt>Portfolios</dt><dd id="o-n">0</dd>
-      </dl>
-      <p class="w" id="o-w"></p>
-      <button class="pill" id="rerun" type="button">Run again</button>
-      <p class="hint">Drag the cloud to turn it. Each point is a random mix of Nifty 50, US equities, gold and bonds; returns are assumed.</p>
+    <div class="side">
+      <b><span>9</span> things built</b>
+      <p>Every project I've made, drawn as one network. Agents on one side, data and markets on the other.</p>
+      <p>Drag to turn it. Tap a name to jump to that project.</p>
     </div>
   </section>
 
   <section class="work" id="work" aria-labelledby="work-h">
-    <h2 id="work-h" class="sr">Selected work, 4 projects</h2>
+    <h2 id="work-h" class="sr">Selected work</h2>
 
-    <article class="chap" aria-labelledby="w1">
-      <p class="kick"><span class="tnum">01 / 04</span>Markets, live system</p>
-      <h3 class="serif" id="w1">Swing scanner</h3>
-      <p class="lede">Every weekday at 16:30 IST it reads the Nifty 200 and picks up to three paper trades. When the market looks weak it picks none and keeps a watchlist instead. Knowing when to sit out is half the system.</p>
+    <article class="chap" id="c-rec" aria-labelledby="w1">
+      <h3 class="serif" id="w1">RecoverOps</h3>
+      <p class="lede">A customer pays $82,000 on a $100,000 invoice and someone has to work out why. Three Claude Code agents and two people settle it in one chat room. Watch the messages move: nothing leaves until finance approves it.</p>
       <dl class="facts">
-        <div><dt class="serif">2.0 reward to risk</dt><dd>The minimum for any published trade. Stops no wider than 8%, costs counted in.</dd></div>
-        <div><dt class="serif">About 40 seconds</dt><dd>To scan 192 of 200 symbols, in a test run on 27 Oct 2026 data.</dd></div>
+        <div><dt>3 agents, 2 people</dt><dd>A case lead, a reconciler and an investigator, with finance and sales in the same thread.</dd></div>
+        <div><dt>Sender, never text</dt><dd>The approval check reads who sent the message, so sales typing "approve" is refused.</dd></div>
       </dl>
-      <div class="acts"><button class="pill" type="button" data-case="c-scan">Read the case study</button><a class="lnk" href="https://swing-scanner-ochre.vercel.app" target="_blank" rel="noopener">Live scanner</a></div>
+      <div class="acts"><button class="lnk rose" type="button" data-case="d-rec">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/recoverops" target="_blank" rel="noopener">Source</a></div>
     </article>
 
-    <article class="chap" aria-labelledby="w2">
-      <p class="kick"><span class="tnum">02 / 04</span>Fraud &amp; risk, explainable ML</p>
-      <h3 class="serif" id="w2">Risk engine</h3>
-      <p class="lede">Fraud teams stop trusting scores they can't explain. This one shows its working: every alert arrives with the few reasons behind it, in plain words.</p>
+    <article class="chap" id="c-vane" aria-labelledby="w2">
+      <h3 class="serif" id="w2">Vane</h3>
+      <p class="lede">An n8n agent for a small business. New leads come in, it judges how likely each one is to buy, and it sends the follow-ups so nobody sits waiting on a reply.</p>
       <dl class="facts">
-        <div><dt class="serif">86% of fraud</dt><dd>Caught by reviewing the riskiest 2% of transactions, on held-out synthetic test data.</dd></div>
-        <div><dt class="serif">23% less exposed</dt><dd>Fraud money left exposed, compared with rules alone.</dd></div>
+        <div><dt>n8n</dt><dd>Built as a workflow the business can open and read, not a black box.</dd></div>
+        <div><dt>Building now</dt><dd>Moving to the cloud so it runs without my laptop on.</dd></div>
       </dl>
-      <div class="acts"><button class="pill" type="button" data-case="c-risk">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source</a></div>
     </article>
 
-    <article class="chap" aria-labelledby="w3">
-      <p class="kick"><span class="tnum">03 / 04</span>Portfolios, Monte Carlo</p>
-      <h3 class="serif" id="w3">Portfolio lab</h3>
-      <p class="lede">Thousands of random portfolios, priced live, to find the one that pays best for the risk it takes. The cloud next to this is a small version, running in your browser.</p>
+    <article class="chap" id="c-desk" aria-labelledby="w3">
+      <h3 class="serif" id="w3">AgentDesk</h3>
+      <p class="lede">A macOS workspace that runs on your own machine and coordinates Claude Code and Codex agents working on the same project.</p>
       <dl class="facts">
-        <div><dt class="serif">Sharpe <span id="o-s2">0.00</span></dt><dd>The best of 2,000 random mixes, simulated in your browser. The ring marks it.</dd></div>
-        <div><dt class="serif">Value at Risk</dt><dd>Reported for the winning portfolio, from live prices pulled with yfinance.</dd></div>
+        <div><dt>Local-first</dt><dd>The agents and the project stay on your Mac.</dd></div>
+        <div><dt>TypeScript</dt><dd>Building now, and deciding whether to release it for other people.</dd></div>
       </dl>
-      <div class="acts"><button class="pill" type="button" data-case="c-port">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/Portfolio-Lab" target="_blank" rel="noopener">Source</a></div>
     </article>
 
-    <article class="chap" aria-labelledby="w4">
-      <p class="kick"><span class="tnum">04 / 04</span>E-commerce, segmentation</p>
-      <h3 class="serif" id="w4">Customer map</h3>
-      <p class="lede">A pile of raw transactions, sorted into three lists: who to reward, who to win back and who to let go.</p>
+    <article class="chap act" id="c-act" aria-labelledby="w4">
+      <h3 class="serif" id="w4">The data side: markets, risk and money.</h3>
+    </article>
+
+    <article class="chap" id="c-scan" aria-labelledby="w5">
+      <h3 class="serif" id="w5">Swing scanner</h3>
+      <p class="lede">Every weekday at 16:30 IST it reads the Nifty 200 and picks up to three paper trades. When the market looks weak it picks none and keeps a watchlist instead.</p>
       <dl class="facts">
-        <div><dt class="serif">5,866 customers</dt><dd>Of a UK online retailer, scored 1 to 5 on recency, frequency and spend.</dd></div>
-        <div><dt class="serif">69% of revenue</dt><dd>Comes from Champions, a quarter of all customers.</dd></div>
+        <div><dt>2.0 reward to risk</dt><dd>The minimum for any published trade. Stops no wider than 8%, costs counted in.</dd></div>
+        <div><dt>About 40 seconds</dt><dd>To scan 192 of 200 symbols, in a test run on 27 Oct 2026 data.</dd></div>
       </dl>
-      <div class="acts"><button class="pill" type="button" data-case="c-ecom">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/E-CommerceSalesAnalysis" target="_blank" rel="noopener">Source</a></div>
+      <div class="acts"><button class="lnk rose" type="button" data-case="d-scan">Read the case study</button><a class="lnk" href="https://swing-scanner-ochre.vercel.app" target="_blank" rel="noopener">Live scanner</a></div>
+    </article>
+
+    <article class="chap" id="c-risk" aria-labelledby="w6">
+      <h3 class="serif" id="w6">Risk engine</h3>
+      <p class="lede">Fraud teams stop trusting scores they can't explain. Every alert from this one arrives with the few reasons behind it, in plain words.</p>
+      <dl class="facts">
+        <div><dt>86% of fraud</dt><dd>Caught by reviewing the riskiest 2% of transactions, on held-out synthetic test data.</dd></div>
+        <div><dt>23% less exposed</dt><dd>Fraud money left exposed, compared with rules alone.</dd></div>
+      </dl>
+      <div class="acts"><button class="lnk rose" type="button" data-case="d-risk">Read the case study</button><a class="lnk" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source</a></div>
+    </article>
+
+    <article class="chap" id="c-port" aria-labelledby="w7">
+      <h3 class="serif" id="w7">Portfolio lab</h3>
+      <p class="lede">Thousands of random portfolios, to find the one that pays best for the risk it takes. The cloud beside this is a small version, simulated in your browser just now. Drag it to turn it.</p>
+      <dl class="readout">
+        <dt>Best Sharpe ratio</dt><dd class="big" id="o-s">…</dd>
+        <dt>Return</dt><dd id="o-r">…</dd>
+        <dt>Volatility</dt><dd id="o-v">…</dd>
+        <dt>Best mix</dt><dd id="o-w">…</dd>
+      </dl>
+      <div class="acts"><button class="lnk rose" type="button" id="rerun">Run it again</button><a class="lnk" href="https://github.com/atulvinod01/Portfolio-Lab" target="_blank" rel="noopener">Source</a></div>
+      <p class="mute" style="font-size:12.5px;margin-top:14px;max-width:40ch">Each point is a random mix of Nifty 50, US equities, gold and bonds. Returns are assumed.</p>
     </article>
   </section>
 </div>
 
-  <section class="about wrap" id="about" aria-labelledby="about-h">
-    <div class="sec-head"><h2 id="about-h">About</h2><span>Code first, then an MBA</span></div>
-    <p class="statement serif" id="statement">A model nobody acts on is just an opinion with decimals.</p>
-    <div class="cols">
-      <p>I learned to write software first, then went to business school to sit in the room where the numbers get used. Most of my time goes into translating between the two.</p>
-      <p>These days that means finance: risk, portfolios, markets. The hard part is rarely the model. It's the moment someone has to sign off on it, and either sees why it flagged something or quietly stops trusting it.</p>
-      <p>Off the clock I read behavioural economics, which mostly confirms that people and spreadsheets disagree for interesting reasons.</p>
-    </div>
-    <p class="creds">For the forms that ask: AWS Certified Cloud Practitioner, Microsoft Office Specialist in Excel, Google AI Essentials.</p>
-  </section>
+<section class="more wrap" id="more" aria-labelledby="more-h">
+  <div class="sec-head"><h2 id="more-h">Also built</h2><span>Smaller, private or client work</span></div>
+  <div class="it"><h3>ROOK</h3><p>A command-line tool that uses AI to speed up bug bounty research.<span>Building now</span></p></div>
+  <div class="it"><h3>Guest log</h3><p>Face recognition for an apartment complex that logs overnight guests so water is billed fairly. It runs on a local server with a local model, so footage stays in the building.<span>Client work, 2026</span></p></div>
+  <div class="it"><h3>Customer map</h3><p>RFM scores for 5,866 customers of a UK online retailer. Champions were a quarter of customers and 69% of revenue. <a class="ul" href="https://github.com/atulvinod01/E-CommerceSalesAnalysis" target="_blank" rel="noopener">Source</a><span>Python, SQLite, pandas</span></p></div>
+  <div class="it"><h3>Hair oil launch</h3><p>Freelance, August 2024 to February 2025: a data pipeline over online consumer discussions, with scoring and dashboards that ranked where a new hair oil could launch.<span>Client work</span></p></div>
+</section>
 
-  <section class="tools wrap" aria-labelledby="tools-h">
-    <div class="sec-head"><h2 id="tools-h">Toolkit</h2><span>Where each tool was used</span></div>
-    <table>
-      <thead><tr><td></td><th scope="col">Scanner</th><th scope="col">Risk</th><th scope="col">Portfolio</th><th scope="col">Customers</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" class="serif">Python</th><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="serif">pandas</th><td><i role="img" aria-label="used"></i></td><td></td><td></td><td><i role="img" aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="serif">NumPy</th><td></td><td></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="serif">yfinance</th><td><i role="img" aria-label="used"></i></td><td></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="serif">scikit-learn</th><td></td><td><i role="img" aria-label="used"></i></td><td></td><td></td></tr>
-        <tr><th scope="row" class="serif">SHAP</th><td></td><td><i role="img" aria-label="used"></i></td><td></td><td></td></tr>
-        <tr><th scope="row" class="serif">SQL</th><td></td><td></td><td></td><td><i role="img" aria-label="used"></i></td></tr>
-        <tr><th scope="row" class="serif">Streamlit</th><td></td><td><i role="img" aria-label="used"></i></td><td><i role="img" aria-label="used"></i></td><td></td></tr>
-        <tr><th scope="row" class="serif">LLM APIs</th><td><i role="img" aria-label="used"></i></td><td></td><td></td><td></td></tr>
-      </tbody>
-    </table>
-    <p class="also">Also Seaborn, Matplotlib, Vercel, AWS, Git and Excel.</p>
-  </section>
+<section class="about wrap" id="about" aria-labelledby="about-h">
+  <div class="sec-head"><h2 id="about-h">About</h2><span>Code first, then an MBA</span></div>
+  <p class="statement serif" id="statement">A model nobody acts on is just an opinion with decimals.</p>
+  <div class="cols">
+    <p>I learned to write software first, then went to business school to sit in the room where the numbers get used. Most of my time goes into translating between the two.</p>
+    <p>These days that means agents: software that does a whole job, with a person signing off where it matters. I want to build a company one day, so I care as much about who uses a tool as about how it works.</p>
+    <dl>
+      <dt>Summer internship</dt><dd>Nutricreams (Camerry Ice Creams), sales, distribution and trade marketing. My part was the data analysis.</dd>
+      <dt>From</dt><dd>Kollam, Kerala. MBA at Amrita School of Business, Amritapuri, 2025 to 2027.</dd>
+    </dl>
+  </div>
+  <p class="creds">For the forms that ask: AWS Certified Cloud Practitioner, Microsoft Office Specialist in Excel, Google AI Essentials.</p>
+</section>
 
-  <section class="contact wrap" id="contact" aria-labelledby="contact-h">
-    <div class="sec-head"><h2 id="contact-h">Contact</h2><span>Replies within a day</span></div>
-    <div class="talk">
-      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg>
-      <p class="big serif">Let’s talk</p>
-    </div>
-    <div class="grid">
-      <a class="mail serif" href="mailto:atulvinod2001@gmail.com">atulvinod2001@gmail.com</a>
-      <ul class="social">
-        <li><a href="https://www.linkedin.com/in/atul-vinod-9083b5225" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/atulvinod01" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-  </section>
+<section class="tools wrap" aria-labelledby="tools-h">
+  <div class="sec-head"><h2 id="tools-h">Toolkit</h2><span>Where each tool was used</span></div>
+  <div class="tscroll">
+  <table>
+    <thead><tr><td></td><th scope="col" class="ag">RecoverOps</th><th scope="col" class="ag">Vane</th><th scope="col" class="ag">AgentDesk</th><th scope="col" class="da">Scanner</th><th scope="col" class="da">Risk</th></tr></thead>
+    <tbody id="tk"></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+  <div class="sec-head"><h2 id="contact-h">Contact</h2><span>Replies within a day</span></div>
+  <div class="talk">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg>
+    <p class="big serif">Let's talk</p>
+  </div>
+  <div class="grid">
+    <a class="mail" href="mailto:atulvinod2001@gmail.com">atulvinod2001@gmail.com</a>
+    <ul class="social">
+      <li><a class="ul" href="https://www.linkedin.com/in/atul-vinod-9083b5225" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="ul" href="https://github.com/atulvinod01" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</section>
 </main>
 
 <footer>
-  <p class="end-l" id="cd-l">Next NSE open in</p>
-  <p class="end serif" id="cd" aria-hidden="true">00:00:00</p>
-  <div class="meta"><span>© 2026 Atul Vinod. NSE hours Mon to Fri, 09:15 to 15:30 IST; holidays not counted.</span><a href="#top">Back to top</a></div>
+  <p class="end-l">In Kollam right now</p>
+  <p class="end serif" id="big-clock" aria-hidden="true">IST</p>
+  <div class="meta"><span>© 2026 Atul Vinod</span><a href="#top">Back to top</a></div>
 </footer>
 
-<!-- Case studies -->
-<dialog class="case" data-lenis-prevent id="c-scan" aria-labelledby="c-scan-h">
-  <div class="top"><span>Markets, 2026</span><button class="x" type="button">Close</button></div>
-  <h3 class="serif" id="c-scan-h">Swing scanner</h3>
+
+<dialog class="case" data-lenis-prevent id="d-rec" aria-labelledby="d-rec-h">
+  <div class="top"><span>WeMakeDevs Flip the Switch hackathon, November 2026</span><button class="x ul" type="button">Close</button></div>
+  <h3 id="d-rec-h">RecoverOps</h3>
+  <p class="lede">Three Claude Code agents and two people settle short-paid invoices together in one Switch room.</p>
+  <div class="cols">
+    <div>
+      <h4>The problem</h4>
+      <p>A customer pays an invoice short. Someone in finance has to match the payment, read the remittance note, ask sales what was promised, and decide whether to issue a credit note or push back. That work usually happens in DMs and spreadsheets, with no record of who decided what.</p>
+      <h4>The room</h4>
+      <p>Every payment gets its own thread. The case lead opens the case and is the only one that writes the case record. The reconciler matches the payment and splits the difference into what the customer claimed. The investigator finds the evidence for each deduction, labels it confirmed, likely or unknown, and asks sales when only sales knows.</p>
+      <h4>How it stays safe</h4>
+      <p>Numbers only come from tools, so agents copy amounts and never estimate. Every claim cites a file and line, or is labelled unknown. Drafts land in an outbox marked not sent, and only finance can approve.</p>
+      <p class="stack">Python, Claude Code, Switch. All data is synthetic.</p>
+      <a class="lnk" href="https://github.com/atulvinod01/recoverops" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+    <div class="v">
+      <ol class="pipe" aria-label="One case, in order">
+        <li><span>finance posts PAY-311</span><span>$82,000 paid</span></li>
+        <li><span>case lead opens C-001</span><span>calls in two agents</span></li>
+        <li><span>reconciler</span><span>$18,000 short</span></li>
+        <li><span>split</span><span>freight $6,000, damage $12,000</span></li>
+        <li><span>investigator asks sales</span><span>freight waived</span></li>
+        <li><span>damage</span><span>unknown, proof requested</span></li>
+        <li><span>sales types "approve"</span><span>refused</span></li>
+        <li class="out"><span>finance approves</span><span>2 drafts, not sent</span></li>
+      </ol>
+      <p class="cap">Scenario S1 from the project's test runs. Recoverable pending: $12,000.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="case" data-lenis-prevent id="d-scan" aria-labelledby="d-scan-h">
+  <div class="top"><span>Markets, 2026</span><button class="x ul" type="button">Close</button></div>
+  <h3 id="d-scan-h">Swing scanner</h3>
   <p class="lede">Every weekday at 16:30 IST it scans the Nifty 200 and publishes up to three paper trades, or none when the market says no.</p>
   <div class="cols">
     <div>
@@ -173,15 +390,9 @@
       <p>It reads the market first. When the index is below its 50-day average and breadth is weak, it opens nothing and keeps a watchlist. Otherwise three detectors look for pullbacks to the 20-day average, base breakouts on volume and relative-strength leaders at 52-week highs.</p>
       <h4>How it keeps itself honest</h4>
       <p>Every published signal is replayed against later prices, so results are tracked in R, not remembered. Stocks with results due inside the holding window are skipped, and a news check can only downgrade a trade, never promote one.</p>
-      <dl class="rules">
-        <dt>Reward to risk</dt><dd>at least 2.0, target 2.5R</dd>
-        <dt>Stop</dt><dd>no wider than 8%</dd>
-        <dt>Time exit</dt><dd>after 15 sessions</dd>
-        <dt>Costs</dt><dd>0.25% round trip, counted in</dd>
-      </dl>
+      <dl class="rules"><dt>Reward to risk</dt><dd>at least 2.0, target 2.5R</dd><dt>Stop</dt><dd>no wider than 8%</dd><dt>Time exit</dt><dd>after 15 sessions</dd><dt>Costs</dt><dd>0.25% round trip, counted in</dd></dl>
       <p class="stack">Python, pandas, yfinance, Vercel cron and Blob, Claude or Gemini for news</p>
-      <a class="gh" href="https://swing-scanner-ochre.vercel.app" target="_blank" rel="noopener">Open the live scanner</a>
-      <a class="gh" href="https://github.com/atulvinod01/swing-scanner" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="lnk" href="https://swing-scanner-ochre.vercel.app" target="_blank" rel="noopener">Open the live scanner</a>
     </div>
     <div class="v">
       <ol class="pipe" aria-label="Scan pipeline, in order">
@@ -194,80 +405,34 @@
         <li><span>News check</span><span>downgrade only</span></li>
         <li class="out"><span>Paper picks</span><span>up to 3</span></li>
       </ol>
-      <div class="stats"><div><b class="off">Risk-off</b><span>regime</span></div><div><b>10</b><span>setups</span></div><div><b>0</b><span>picks</span></div></div>
-      <p class="cap">Test run on 27 Oct 2026 data: 192 of 200 symbols in about 40 seconds. Risk-off, so the setups went to the watchlist.</p>
+      <p class="cap">Test run on 27 Oct 2026 data: 192 of 200 symbols in about 40 seconds. Risk-off, so the 10 setups went to the watchlist.</p>
     </div>
   </div>
 </dialog>
 
-<dialog class="case" data-lenis-prevent id="c-risk" aria-labelledby="c-risk-h">
-  <div class="top"><span>Fraud and risk</span><button class="x" type="button">Close</button></div>
-  <h3 class="serif" id="c-risk-h">Risk engine</h3>
+<dialog class="case" data-lenis-prevent id="d-risk" aria-labelledby="d-risk-h">
+  <div class="top"><span>Fraud and risk</span><button class="x ul" type="button">Close</button></div>
+  <h3 id="d-risk-h">Risk engine</h3>
   <p class="lede">A fraud detector that explains itself, so the people who act on an alert can see why it fired.</p>
   <div class="cols">
     <div>
       <h4>The problem</h4>
-      <p>Fraud teams drown in alerts. Real signals get lost in operational noise, and analysts stop trusting the scores.</p>
+      <p>Fraud teams drown in alerts, the signals that matter get lost in operational noise, and analysts stop trusting the scores.</p>
       <h4>What I built</h4>
       <p>A hybrid anomaly detector: statistical checks and ML classifiers together, with SHAP turning every score into the few risk drivers behind it, in words a manager can act on.</p>
       <h4>The result</h4>
-      <p>On held-out test data (synthetic transactions), reviewing the riskiest 2% catches 86% of fraud and 94% of the money at stake, leaving 23% less fraud money exposed than rules alone. Every alert comes with its reasons in plain words, in an audit log ready to export.</p>
+      <p>On held-out test data (synthetic transactions), reviewing the riskiest 2% catches 86% of fraud and 94% of the money at stake, leaving 23% less fraud money exposed than rules alone.</p>
       <p class="stack">Python, scikit-learn, XGBoost, SHAP, Streamlit</p>
-      <a class="gh" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="lnk" href="https://github.com/atulvinod01/EnterpriseRiskManagement" target="_blank" rel="noopener">Source on GitHub</a>
     </div>
     <div class="v">
-      <div class="flag"><span>Transaction flagged</span><span>High risk</span></div>
-      <div class="drv" role="img" aria-label="Example risk drivers, largest first: amount versus history, new device, login location; account age lowers the risk.">
+      <div class="drv">
         <div><span>Amount vs. history</span><i style="width:92%"></i></div>
         <div><span>New device</span><i style="width:64%"></i></div>
         <div><span>Login location</span><i style="width:47%"></i></div>
         <div><span>Account age</span><i class="dn" style="width:22%"></i></div>
       </div>
-      <p class="cap">How a flagged case reads: solid bars raise the risk, outlined ones lower it. Example case, not real data.</p>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="case" data-lenis-prevent id="c-port" aria-labelledby="c-port-h">
-  <div class="top"><span>Portfolios</span><button class="x" type="button">Close</button></div>
-  <h3 class="serif" id="c-port-h">Portfolio lab</h3>
-  <p class="lede">A Monte Carlo engine that finds the best-Sharpe portfolio from live prices. The cloud on the home page is a small version of it.</p>
-  <div class="cols">
-    <div>
-      <h4>What it does</h4>
-      <p>Pulls live prices with yfinance, simulates thousands of random weightings, finds the portfolio with the best return per unit of risk, and reports its Value at Risk.</p>
-      <h4>Why it's useful</h4>
-      <p>The efficient frontier is interactive, so you can see what you give up in return for every step down in risk, instead of reading one optimised answer.</p>
-      <p class="stack">Python, NumPy, yfinance, Streamlit</p>
-      <a class="gh" href="https://github.com/atulvinod01/Portfolio-Lab" target="_blank" rel="noopener">Source on GitHub</a>
-    </div>
-    <div class="v"><div id="mini"></div><p class="cap">The current home-page simulation, flattened: volatility across, return up, best Sharpe ringed.</p></div>
-  </div>
-</dialog>
-
-<dialog class="case" data-lenis-prevent id="c-ecom" aria-labelledby="c-ecom-h">
-  <div class="top"><span>E-commerce</span><button class="x" type="button">Close</button></div>
-  <h3 class="serif" id="c-ecom-h">Customer map</h3>
-  <p class="lede">Raw transactions turned into a list of who to reward, who to win back and who to let go.</p>
-  <div class="cols">
-    <div>
-      <h4>Method</h4>
-      <p>RFM segmentation and cohort analysis: how recently each customer bought, how often, and how much, scored 1 to 5 and mapped to segments.</p>
-      <h4>What it changes</h4>
-      <p>Champions get loyalty offers. The at-risk group, once frequent and now quiet, gets the retention budget first. On 5,866 real customers of a UK online retailer, Champions are a quarter of customers and 69% of revenue.</p>
-      <p class="stack">Python, SQLite, pandas, Seaborn</p>
-      <a class="gh" href="https://github.com/atulvinod01/E-CommerceSalesAnalysis" target="_blank" rel="noopener">Source on GitHub</a>
-    </div>
-    <div class="v">
-      <div class="rfm" role="img" aria-label="RFM segment map: frequency up the side, recency along the bottom. Champions top right, at risk top left, new customers bottom right, lost bottom left.">
-        <div class="ax">5</div><div class="rk" style="grid-column:span 2">At risk</div><div class="lo">Loyal</div><div class="ch" style="grid-column:span 2;grid-row:span 2">Champions</div>
-        <div class="ax">4</div><div class="rk" style="grid-column:span 2">Can't lose</div><div class="lo">Loyal</div>
-        <div class="ax">3</div><div class="ls">Hibernating</div><div class="md" style="grid-column:span 2">Need attention</div><div class="lo" style="grid-column:span 2">Potential loyalists</div>
-        <div class="ax">2</div><div class="ls" style="grid-column:span 2;grid-row:span 2">Lost</div><div class="md">About to sleep</div><div class="nw" style="grid-column:span 2">Promising</div>
-        <div class="ax">1</div><div class="md">About to sleep</div><div class="nw" style="grid-column:span 2">New customers</div>
-        <div></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
-      </div>
-      <p class="cap">Frequency up the side, recency along the bottom, 5 is best.</p>
+      <p class="cap">How a flagged case reads: filled bars raise the risk, outlined ones lower it. Example case, not real data.</p>
     </div>
   </div>
 </dialog>
@@ -275,6 +440,394 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script type="module" src="main.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = mq.matches;
+const hasGsap = !!window.gsap && !!window.ScrollTrigger;
+if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Kollam clock ---------- */
+function clock() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  $('#clock').textContent = `${p.hour}:${p.minute} IST`;
+  $('#big-clock').innerHTML = `${p.hour}:${p.minute}:<span class="s">${p.second}</span>`;
+}
+clock(); setInterval(clock, 1000);
+
+/* ---------- toolkit table ---------- */
+const TK = [['Python', 1, 0, 0, 1, 1], ['Claude Code', 1, 0, 1, 0, 0], ['n8n', 0, 1, 0, 0, 0], ['TypeScript', 0, 0, 1, 0, 0], ['LLM APIs', 1, 0, 1, 1, 0], ['pandas', 0, 0, 0, 1, 0], ['yfinance', 0, 0, 0, 1, 0], ['scikit-learn', 0, 0, 0, 0, 1], ['SHAP', 0, 0, 0, 0, 1], ['Vercel', 0, 0, 0, 1, 0]];
+$('#tk').innerHTML = TK.map(([n, ...u]) => `<tr><th scope="row">${n}</th>${u.map((x, c) => `<td>${x ? `<i class="${c < 3 ? 'ag' : 'da'}" role="img" aria-label="used"></i>` : ''}</td>`).join('')}</tr>`).join('');
+
+/* ---------- seeded random ---------- */
+const rand = ((s) => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(11);
+const jit = (a) => (rand() - .5) * a;
+const frac = (v) => v - Math.floor(v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+
+/* ---------- particle field ---------- */
+const small = innerWidth < 700;
+const N = small ? 1500 : 2400;
+const P = { x: new Float32Array(N), y: new Float32Array(N), z: new Float32Array(N), b: new Float32Array(N), a: new Float32Array(N) };
+const T = { x: new Float32Array(N), y: new Float32Array(N), z: new Float32Array(N), b: new Float32Array(N), a: new Float32Array(N) };
+const speed = Float32Array.from({ length: N }, () => .03 + .06 * rand());
+for (let i = 0; i < N; i++) { P.x[i] = jit(16); P.y[i] = jit(10); P.z[i] = jit(10); P.b[i] = 0; }
+
+function makeShape(R, three, build) {
+  const s = { R, three, x: new Float32Array(N), y: new Float32Array(N), z: new Float32Array(N), b: new Float32Array(N), a: new Float32Array(N), flows: [], labels: [], n: 0 };
+  s.z.fill(-60);
+  s.put = (x, y, z, b, a = 0) => { if (s.n >= N) return; const i = s.n++; s.x[i] = x; s.y[i] = y; s.z[i] = z; s.b[i] = b; s.a[i] = a; };
+  s.flow = (n, f) => { const start = s.n; n = Math.min(n, N - start); s.n += n; s.flows.push({ start, n, f }); };
+  s.label = (t, x, y, cls = 'c', href) => s.labels.push({ t, x, y, z: 0, cls, href });
+  build(s);
+  return s;
+}
+const line = (s, x1, y1, x2, y2, n, b, z = 0) => { for (let k = 0; k < n; k++) { const u = rand(); s.put(lerp(x1, x2, u) + jit(.02), lerp(y1, y2, u) + jit(.02), z + jit(.04), b); } };
+const rect = (s, cx, cy, w, h, n, b, a = 0) => { for (let k = 0; k < n; k++) { let u = rand() * 2 * (w + h), x, y; if (u < w) { x = u - w / 2; y = h / 2; } else if ((u -= w) < h) { x = w / 2; y = h / 2 - u; } else if ((u -= h) < w) { x = w / 2 - u; y = -h / 2; } else { x = -w / 2; y = -h / 2 + (u - w); } s.put(cx + x, cy + y, jit(.05), b, a); } };
+
+/* 0: network of everything built */
+const NODES = [
+  ['RecoverOps', -1.6, 1.0, .6, '#c-rec'], ['Vane', -2.5, -.3, -.8, '#c-vane'], ['AgentDesk', -.6, 1.9, -.7, '#c-desk'],
+  ['ROOK', -1.1, -1.5, 1.1, '#more'], ['Guest log', -.3, .1, -1.7, '#more'],
+  ['Swing scanner', 1.7, 1.2, .4, '#c-scan'], ['Risk engine', 2.5, -.5, -.6, '#c-risk'], ['Portfolio lab', 1.0, -1.6, -.2, '#c-port'], ['Customer map', 2.0, .5, 1.7, '#more'],
+];
+const EDGES = [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [0, 4], [3, 4], [1, 4], [4, 7], [5, 6], [5, 7], [6, 7], [6, 8], [7, 8], [5, 8], [0, 6], [2, 5]];
+const NET = makeShape(small ? 3.75 : 3.4, true, (s) => {
+  NODES.forEach(([, x, y, z], k) => { const agent = k < 5; for (let j = 0; j < (small ? 55 : 80); j++) { const r = .2 * Math.cbrt(rand()), th = rand() * 6.283, ph = Math.acos(2 * rand() - 1); s.put(x + r * Math.sin(ph) * Math.cos(th), y + r * Math.sin(ph) * Math.sin(th), z + r * Math.cos(ph), agent ? 1 : .9, agent ? 2 : 3); } });
+  EDGES.forEach(([a, b]) => { const A = NODES[a], B = NODES[b]; for (let j = 0; j < (small ? 26 : 40); j++) { const u = rand(); s.put(lerp(A[1], B[1], u) + jit(.03), lerp(A[2], B[2], u) + jit(.03), lerp(A[3], B[3], u) + jit(.03), .26); } });
+  s.flow(EDGES.length * 3, (k, t) => { const e = EDGES[k % EDGES.length], A = NODES[e[0]], B = NODES[e[1]], rev = (k / EDGES.length | 0) % 2; let u = frac(t * .22 + k * .618); if (rev) u = 1 - u; return [lerp(A[1], B[1], u), lerp(A[2], B[2], u), lerp(A[3], B[3], u), 1, 1]; });
+  repeat(small ? 160 : 300, () => { const r = 3.2 + rand() * 1.6, th = rand() * 6.283, ph = Math.acos(2 * rand() - 1); s.put(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th) * .7, r * Math.cos(ph), .14); });
+  NODES.forEach(([t, x, y, z, href], k) => s.labels.push({ t, x, y: y + .36, z, cls: k < 5 ? 'c node' : 'c node da', href }));
+});
+function repeat(n, f) { for (let k = 0; k < n; k++) f(k); }
+
+/* 1: RecoverOps flow, messages moving in order */
+const RB = { fin: [0, 2.3], lead: [0, 1.0], rec: [-1.75, -.4], inv: [1.75, -.4], sales: [1.75, -1.75], out: [0, -2.95] };
+const REC = makeShape(3.5, false, (s) => {
+  const bw = 2.3, bh = .66, nb = small ? 70 : 100;
+  ['fin', 'lead', 'rec', 'inv', 'sales'].forEach((k) => rect(s, RB[k][0], RB[k][1], bw, bh, nb, k === 'fin' || k === 'sales' ? .8 : .95, k === 'fin' || k === 'sales' ? 0 : 2));
+  rect(s, RB.out[0], RB.out[1], 4.4, .7, small ? 120 : 170, .75);
+  const segs = [
+    [RB.fin, RB.lead, 0, .14], [RB.lead, RB.rec, .14, .3], [RB.lead, RB.inv, .14, .3], [RB.inv, RB.sales, .3, .44],
+    [RB.sales, RB.inv, .44, .56], [RB.rec, RB.out, .56, .72], [RB.inv, RB.out, .56, .72], [RB.out, RB.fin, .74, .96, 1],
+  ];
+  segs.forEach(([A, B, , , around]) => { if (around) { line(s, 3.15, RB.out[1], 3.15, RB.fin[1], 34, .18); } else line(s, A[0], A[1] - (B[1] < A[1] ? bh / 2 : -bh / 2), B[0], B[1] + (B[1] < A[1] ? bh / 2 : -bh / 2), small ? 22 : 34, .3); });
+  const per = 7;
+  s.flow(segs.length * per, (k, t) => {
+    const [A, B, w0, w1, around] = segs[k / per | 0], tail = (k % per) * .012, c = frac(t / 7.5) - tail;
+    if (c < w0 || c > w1) return [A[0], A[1], 0, 0, around ? 1 : 2];
+    const u = (c - w0) / (w1 - w0);
+    if (around) { // up the right side, back to finance: the approval
+      const path = [[2.2, RB.out[1]], [3.15, RB.out[1]], [3.15, RB.fin[1]], [1.15, RB.fin[1]]], q = u * 3, i = Math.min(2, q | 0), f = q - i;
+      return [lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f), 0, 1 - tail * 8, 1];
+    }
+    return [lerp(A[0], B[0], u), lerp(A[1], B[1], u), 0, 1 - tail * 8, 2];
+  });
+  s.label('finance', RB.fin[0], RB.fin[1], 'c em'); s.label('case lead', RB.lead[0], RB.lead[1], 'c em');
+  s.label('reconciler', RB.rec[0], RB.rec[1], 'c em'); s.label('investigator', RB.inv[0], RB.inv[1], 'c em');
+  s.label('sales', RB.sales[0], RB.sales[1], 'c em'); s.label('Outbox: $6,000 credit note, not sent', RB.out[0], RB.out[1], 'c');
+  s.label('$82,000 paid on $100,000', -.2, 1.65, 'r'); s.label('$18,000 short', -1.75, -1.05, 'c');
+  s.label('freight waived?', 1.6, -1.08, 'r'); s.label('approval', 3.0, 1.65, 'r hot');
+});
+
+/* 2: Vane, leads sorted into three streams */
+const BINS = [[-2.1, -2.5, 'Follow up now'], [0, -2.5, 'Maybe later'], [2.1, -2.5, 'Not a fit']];
+const VANE = makeShape(3.4, false, (s) => {
+  line(s, -2.6, 2.4, -.35, .15, 90, .5); line(s, 2.6, 2.4, .35, .15, 90, .5);
+  line(s, -.35, .15, -.35, -.45, 18, .5); line(s, .35, .15, .35, -.45, 18, .5);
+  BINS.forEach(([x, y]) => { line(s, x - .7, y - .35, x + .7, y - .35, 40, .45); line(s, x - .7, y - .35, x - .7, y + .35, 16, .45); line(s, x + .7, y - .35, x + .7, y + .35, 16, .45); });
+  s.flow(small ? 380 : 620, (k, t) => {
+    const u = frac(t * .09 + k * .6180339), seed = frac(k * .7548776), bin = seed < .3 ? 0 : seed < .65 ? 1 : 2, x0 = (frac(k * .5698403) - .5) * 4.6;
+    let x, y;
+    if (u < .45) { const v = u / .45, w = lerp(1, .12, v); x = x0 * w; y = lerp(3.2, .2, v); }
+    else if (u < .55) { const v = (u - .45) / .1; x = x0 * .12 * (1 - v); y = lerp(.2, -.5, v); }
+    else { const v = Math.min(1, (u - .55) / .3), e = 1 - (1 - v) * (1 - v); x = lerp(0, BINS[bin][0] + (seed - .5) * 1.1, e); y = lerp(-.5, BINS[bin][1] - .1 + frac(k * .31) * .4, e); }
+    const hue = u > .55 ? (bin === 0 ? 1 : bin === 1 ? 2 : 0) : 0;
+    return [x, y, jit(.02), u > .93 ? (1 - u) / .07 : 1, hue];
+  });
+  s.label('New leads', 0, 2.85, 'c em');
+  BINS.forEach(([x, y, t], i) => s.label(t, x, y - .72, i === 0 ? 'c hot' : i === 1 ? 'c glass' : 'c'));
+  s.label('Illustration of how Vane sorts leads', 0, -3.8, 'c');
+});
+
+/* 3: AgentDesk, two agents writing into one project */
+const DESK = makeShape(3.6, false, (s) => {
+  [-1.95, 1.95].forEach((cx) => { rect(s, cx, .35, 3.5, 3.6, small ? 130 : 180, .55); line(s, cx - 1.75, 1.85, cx + 1.75, 1.85, 40, .4); });
+  rect(s, 0, -2.25, 7.4, .6, small ? 120 : 160, .4);
+  const rows = 14, per = small ? 9 : 14;
+  s.flow(2 * rows * per, (k, t) => {
+    const pane = k < rows * per ? 0 : 1, kk = k % (rows * per), r = kk / per | 0, c = kk % per, cx = pane ? 1.95 : -1.95;
+    const len = .35 + .65 * frac(Math.sin((r + pane * 7) * 12.9898) * 43758.5);
+    const v = frac(t * (pane ? .07 : .055) + r / rows), y = lerp(-1.35, 1.6, v), x = cx - 1.5 + (c / per) * 3 * len;
+    const fade = v < .1 ? v / .1 : v > .9 ? (1 - v) / .1 : 1;
+    return [x, y, 0, .85 * fade, (r % 5 === 2 && c === 0) ? (pane ? 2 : 1) : 0];
+  });
+  s.flow(small ? 50 : 80, (k, t) => { const u = frac(t * .2 + k / 40), side = k % 2; return [lerp(side ? 1.95 : -1.95, 0, u), lerp(-1.4, -2.2, u), 0, 1, side ? 2 : 1]; });
+  s.label('Claude Code', -1.95, 2.2, 'c em hot'); s.label('Codex', 1.95, 2.2, 'c em glass'); s.label('One project, on your Mac', 0, -2.25, 'c');
+  s.label('Illustration', 0, -2.95, 'c');
+});
+
+/* 4: swing scanner, an illustrative pullback with a live tick moving along it */
+const SC = makeShape(small ? 3.7 : 4.3, false, (s) => {
+  const tx = (t) => -3.4 + t * .055, ma = (t) => -1.15 + .019 * t;
+  const px = (t) => ma(t) + .08 + .42 * (.5 + .5 * Math.sin(2 * Math.PI * (t - 80) / 40)) + .035 * Math.sin(t * 1.7) + .025 * Math.sin(t * 2.9 + 1);
+  const E = px(110), S = E - .45, G = E + 2.5 * .45, vol = Array.from({ length: 121 }, () => .1 + .4 * rand());
+  const dash = () => (Math.floor(rand() * 12) * 2 + rand()) / 24;
+  repeat(small ? 520 : 800, () => { const t = rand() * 119; s.put(tx(t), px(t) + jit(.03), jit(.12), .95); });
+  repeat(small ? 220 : 340, () => { const t = rand() * 120; s.put(tx(t), ma(t) + jit(.02), jit(.08), .5, 3); });
+  [[E, .9, 0], [S, .7, 1], [G, .9, 1]].forEach(([lv, c, a], i) => repeat(small ? 90 : 140, () => s.put(tx(110) + dash() * (3.4 - tx(110)), lv, jit(.06), c, i === 2 ? 2 : i === 1 ? 1 : 0)));
+  repeat(small ? 240 : 380, () => { const t = rand() * 120 | 0; s.put(tx(t) + jit(.02), -2.15 + rand() * vol[t], jit(.06), .22); });
+  s.flow(small ? 40 : 60, (k, t) => { const tt = frac(t * .06 + k / 60 * .2) * 119; return [tx(tt), px(tt), 0, 1 - k / 70, 1]; });
+  s.label('Illustration, not a real trade', 0, -2.65, 'c');
+  s.label('20-day average', -3.4, ma(0) - .32, 'l dusk');
+  s.label('Entry', 3.4, E + .26, 'r'); s.label('Stop', 3.4, S + .26, 'r hot'); s.label('Target, 2.5R', 3.4, G + .32, 'r em glass');
+});
+
+/* 5: risk engine, the example alert's four drivers */
+const RK = makeShape(3.3, false, (s) => {
+  const x0 = -2.3, L = 4.6, h = .45, ys = [1, .1, -.8, -1.7], w = [.92, .64, .47, .22], fill = small ? 1050 : 1650, tot = w[0] + w[1] + w[2];
+  w.slice(0, 3).forEach((wi, b) => repeat(Math.round(fill * wi / tot), () => s.put(x0 + rand() * wi * L, ys[b] + jit(h), jit(.1), b ? .8 : 1, b ? 0 : 1)));
+  const bw = w[3] * L;
+  repeat(small ? 160 : 240, () => { let u = rand() * 2 * (bw + h), x, y; if (u < bw) { x = u; y = h / 2; } else if ((u -= bw) < h) { x = bw; y = h / 2 - u; } else if ((u -= h) < bw) { x = bw - u; y = -h / 2; } else { x = 0; y = -h / 2 + (u - bw); } s.put(x0 + x, ys[3] + y, jit(.04), .8, 2); });
+  s.flow(small ? 60 : 90, (k, t) => { const y = lerp(1.5, -2.1, frac(t * .12)); return [x0 + (k / 90) * L, y, 0, .5, 3]; });
+  s.label('Example alert, not real data', x0, 1.95, 'l');
+  s.label('Amount vs. history', x0, ys[0] + .5, 'l'); s.label('New device', x0, ys[1] + .5, 'l');
+  s.label('Login location', x0, ys[2] + .5, 'l'); s.label('Account age, lowers the risk', x0, ys[3] + .5, 'l glass');
+});
+
+/* 6: portfolio lab, Monte Carlo in the browser */
+const assets = [{ name: 'Nifty 50', mu: .12, sd: .18 }, { name: 'US equities', mu: .11, sd: .17 }, { name: 'Gold', mu: .08, sd: .14 }, { name: 'Govt bonds', mu: .07, sd: .04 }];
+const corr = [[1, .5, .05, .1], [.5, 1, .05, 0], [.05, .05, 1, 0], [.1, 0, 0, 1]];
+const RF = .065, NP = Math.min(N - 200, 2000);
+const X = (v) => (v - .04) / .14 * 6 - 3, Y = (r) => (r - .07) / .05 * 4 - 2, Z = (d) => (d - .15) / .6 * 4 - 2;
+const PF = makeShape(4.4, true, () => {});
+let top = null, showN = NP;
+function simulate() {
+  PF.n = 0; PF.z.fill(-60); PF.b.fill(0); PF.a.fill(0); PF.labels = [];
+  const pts = [];
+  for (let k = 0; k < NP; k++) {
+    const w = assets.map(() => -Math.log(1 - Math.random())), sum = w.reduce((a, b) => a + b);
+    let ret = 0, v = 0, hhi = 0;
+    for (let i = 0; i < 4; i++) { w[i] /= sum; ret += w[i] * assets[i].mu; hhi += w[i] * w[i]; }
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) v += w[i] * w[j] * assets[i].sd * assets[j].sd * corr[i][j];
+    const vol = Math.sqrt(v); pts.push({ w, ret, vol, div: 1 - hhi, sharpe: (ret - RF) / vol });
+  }
+  const lo = Math.min(...pts.map((p) => p.sharpe)), hi = Math.max(...pts.map((p) => p.sharpe));
+  top = pts.reduce((a, b) => b.sharpe > a.sharpe ? b : a);
+  pts.forEach((p) => { const q = (p.sharpe - lo) / (hi - lo); PF.put(X(p.vol), Y(p.ret), Z(p.div), .3 + .68 * q * q, p === top ? 1 : q < .5 ? 3 : 0); });
+  const O = [-3.2, -2.3, -2.3];
+  [[3.4, -2.3, -2.3], [-3.2, 2.4, -2.3], [-3.2, -2.3, 2.4]].forEach((e) => repeat(50, () => { const u = rand(); PF.put(lerp(O[0], e[0], u), lerp(O[1], e[1], u), lerp(O[2], e[2], u), .3); }));
+  PF.label('Volatility', 3.6, -2.3, 'c'); PF.labels[0].z = -2.3;
+  PF.label('Return', -3.2, 2.65, 'c'); PF.labels[1].z = -2.3;
+  PF.label('Diversification', -3.2, -2.3, 'c'); PF.labels[2].z = 2.75;
+  PF.label('Best Sharpe', X(top.vol) + .62, Y(top.ret), 'l em hot'); PF.labels[3].z = Z(top.div);
+  PF.best = [X(top.vol), Y(top.ret), Z(top.div)];
+  const pct = (x) => (x * 100).toFixed(1) + '%';
+  $('#o-s').textContent = top.sharpe.toFixed(2); $('#o-r').textContent = pct(top.ret); $('#o-v').textContent = pct(top.vol);
+  $('#o-w').textContent = top.w.map((w, i) => `${Math.round(w * 100)}% ${assets[i].name}`).join(', ');
+  if (cur === PF) { applyShape(PF); buildLabels(); }
+}
+
+const SHAPES = [NET, REC, VANE, DESK, NET, SC, RK, PF];
+const ROT_SCENE = [true, false, false, false, true, false, false, true];
+let cur = null;
+function applyShape(s) { T.x.set(s.x); T.y.set(s.y); T.z.set(s.z); T.b.set(s.b); T.a.set(s.a); }
+
+/* ---------- canvas ---------- */
+const pin = $('#pin'), cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+let labelEls = [];
+function buildLabels() {
+  labelEls.forEach((l) => l.el.remove());
+  labelEls = cur.labels.map((l) => {
+    const el = document.createElement(l.href ? 'a' : 'span');
+    el.className = 'lab ' + l.cls; el.textContent = l.t;
+    if (l.href) { el.href = l.href; el.addEventListener('click', (e) => { e.preventDefault(); go(l.href); }); }
+    pin.append(el);
+    return { el, l };
+  });
+}
+function size() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = pin.clientWidth; H = pin.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  layout();
+}
+
+/* where the figure sits: beside the name in the hero, beside the text in chapters, above the text on phones */
+const fits = {};
+const chaps = [...document.querySelectorAll('.chap')];
+function layout() {
+  const gap = 24;
+  if (W < 820) {
+    fits.hero = { cx: W / 2, cy: H * .33, r: Math.min(W / 2 - 18, H * .23) };
+    fits.chap = { cx: W / 2, cy: H * .25, r: Math.min(W / 2 - 14, H * .2) };
+  } else {
+    const left = chaps[0] ? chaps[0].offsetWidth : W * .45;
+    fits.hero = { cx: W * .62, cy: H * .5, r: Math.min(W * .26, H * .38) };
+    fits.chap = { cx: (left + W - gap * 2) / 2, cy: H * .5, r: Math.min((W - gap * 2 - left) / 2, H * .4) };
+  }
+}
+
+const fine = matchMedia('(hover: hover)').matches;
+let rotY = -.5, rotX = .22, tY = rotY, tX = rotX, drag = null, stageVisible = true, hover = { x: -999, y: -999 };
+cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ry: tY, rx: tX }; });
+addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', (e) => {
+  const r = cv.getBoundingClientRect(); hover.x = e.clientX - r.left; hover.y = e.clientY - r.top;
+  if (!drag) return;
+  tY = drag.ry + (e.clientX - drag.x) * .006;
+  if (e.pointerType === 'mouse') tX = Math.max(-.6, Math.min(.8, drag.rx + (e.clientY - drag.y) * .004));
+}, { passive: true });
+cv.addEventListener('pointerleave', () => { hover.x = hover.y = -999; });
+new IntersectionObserver(([e]) => { stageVisible = e.isIntersecting; }).observe($('.stage'));
+
+function sceneIdx() { const mid = innerHeight * .55; let i = 0; chaps.forEach((c, k) => { if (c.getBoundingClientRect().top < mid) i = k + 1; }); return i; }
+
+const view = { cx: 0, cy: 0, s: 1, rot: 1 };
+let intro = reduce ? 1 : 0, t0 = performance.now(), frozenT = 2.6;
+const BUCKETS = 8, bx = Array.from({ length: BUCKETS + 3 }, () => []);
+const HUES = [null, ['#e6a28a', 1.6], ['#8cc7bd', 1.3], ['#a9b3e6', 1]];
+const SX = new Float32Array(N), SY = new Float32Array(N), SB = new Float32Array(N);
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!stageVisible && intro >= 1) return;
+  const t = reduce ? frozenT : (now - t0) / 1000;
+  const i = sceneIdx(), sh = SHAPES[i];
+  if (sh !== cur) { cur = sh; applyShape(cur); buildLabels(); }
+  for (const f of cur.flows) for (let k = 0; k < f.n; k++) { const [x, y, z, b, a] = f.f(k, t), j = f.start + k; T.x[j] = x; T.y[j] = y; T.z[j] = z; T.b[j] = b; T.a[j] = a; }
+  if (cur === PF) for (let j = showN; j < PF.n - 150 && j < NP; j++) T.b[j] = 0;
+
+  const fit = i === 0 ? fits.hero : fits.chap, k = reduce ? 1 : .06;
+  const want = { cx: fit.cx, cy: fit.cy, s: fit.r / cur.R, rot: ROT_SCENE[i] ? 1 : 0 };
+  for (const key in want) view[key] += (want[key] - view[key]) * k;
+  if (!reduce) intro = Math.min(1, intro + .006);
+
+  // move particles toward their targets; flow particles track closely
+  for (let j = 0; j < N; j++) {
+    const sp = reduce ? 1 : speed[j] * (intro < 1 ? .5 : 1);
+    P.x[j] += (T.x[j] - P.x[j]) * sp; P.y[j] += (T.y[j] - P.y[j]) * sp; P.z[j] += (T.z[j] - P.z[j]) * sp;
+    P.b[j] += (T.b[j] - P.b[j]) * Math.max(sp, .08); P.a[j] = T.a[j];
+  }
+  for (const f of cur.flows) for (let q = 0; q < f.n; q++) { const j = f.start + q; P.x[j] += (T.x[j] - P.x[j]) * .25; P.y[j] += (T.y[j] - P.y[j]) * .25; P.z[j] += (T.z[j] - P.z[j]) * .25; }
+
+  if (!drag && !reduce) tY += .0016;
+  rotY += (tY - rotY) * .08; rotX += (tX - rotX) * .08;
+  const sway = reduce ? 0 : .18 * Math.sin(t / 2.6);
+  const ry = lerp(sway, rotY, view.rot), rx = lerp(.05, rotX, view.rot);
+  const cyR = Math.cos(ry), syR = Math.sin(ry), cxR = Math.cos(rx), sxR = Math.sin(rx), D = 10;
+
+  for (let b = 0; b < bx.length; b++) bx[b].length = 0;
+  for (let j = 0; j < N; j++) {
+    if (P.b[j] < .02) continue;
+    const x = P.x[j], y = P.y[j], z = P.z[j];
+    const x1 = x * cyR + z * syR, z1 = -x * syR + z * cyR;
+    const y2 = y * cxR - z1 * sxR, z2 = y * sxR + z1 * cxR;
+    if (z2 < -20) continue;
+    const per = D / (D - z2);
+    let sx = view.cx + x1 * view.s * per, sy = view.cy - y2 * view.s * per;
+    if (fine) { const dx = sx - hover.x, dy = sy - hover.y, d2 = dx * dx + dy * dy; if (d2 < 3600) { const f = (1 - d2 / 3600) * 14 / Math.sqrt(d2 + 1); sx += dx * f; sy += dy * f; } }
+    const fog = clamp01(.4 + .6 * (z2 + 3.5) / 7);
+    const br = P.b[j] * fog * intro;
+    SX[j] = sx; SY[j] = sy; SB[j] = br;
+    const hu = P.a[j] | 0; if (hu) bx[BUCKETS + hu - 1].push(j); else bx[Math.min(BUCKETS - 1, br * BUCKETS | 0)].push(j);
+  }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const sz = small ? 1.5 : 1.8;
+  for (let b = 0; b < BUCKETS; b++) {
+    if (!bx[b].length) continue;
+    ctx.fillStyle = `rgba(239,232,220,${((b + .5) / BUCKETS).toFixed(3)})`;
+    for (const j of bx[b]) ctx.fillRect(SX[j] - sz / 2, SY[j] - sz / 2, sz, sz);
+  }
+  for (let hu = 1; hu <= 3; hu++) {
+    const [col, mul] = HUES[hu], s2 = sz * mul; ctx.fillStyle = col;
+    for (const j of bx[BUCKETS + hu - 1]) { ctx.globalAlpha = Math.min(1, SB[j] + (hu === 1 ? .15 : 0)); ctx.fillRect(SX[j] - s2 / 2, SY[j] - s2 / 2, s2, s2); }
+  }
+  ctx.globalAlpha = 1;
+
+  // ring around the best portfolio
+  if (cur === PF && PF.best && showN >= NP) {
+    const [x, y, z] = PF.best, x1 = x * cyR + z * syR, z1 = -x * syR + z * cyR, y2 = y * cxR - z1 * sxR, z2 = y * sxR + z1 * cxR, per = D / (D - z2);
+    ctx.strokeStyle = '#e6a28a'; ctx.lineWidth = 1.2; ctx.beginPath();
+    ctx.arc(view.cx + x1 * view.s * per, view.cy - y2 * view.s * per, 12 + 2 * Math.sin(t * 2), 0, 6.283); ctx.stroke();
+  }
+
+  // labels follow the figure
+  const wl = clamp01((intro - .5) * 2);
+  for (const { el, l } of labelEls) {
+    const x1 = l.x * cyR + l.z * syR, z1 = -l.x * syR + l.z * cyR, y2 = l.y * cxR - z1 * sxR, z2 = l.y * sxR + z1 * cxR, per = D / (D - z2);
+    el.style.display = 'block';
+    el.style.transform = `translate(${(view.cx + x1 * view.s * per).toFixed(1)}px,${(view.cy - y2 * view.s * per).toFixed(1)}px)`;
+    el.style.opacity = (wl * (view.rot > .5 ? clamp01(.45 + .55 * (z2 + 3) / 6) : 1)).toFixed(2);
+  }
+}
+
+addEventListener('resize', size);
+size();
+simulate();
+cur = SHAPES[0]; applyShape(cur); buildLabels();
+requestAnimationFrame(frame);
+
+$('#rerun').addEventListener('click', () => {
+  simulate();
+  if (reduce) return;
+  showN = 0;
+  const step = () => { showN = Math.min(NP, showN + 40); if (showN < NP) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (!reduce && window.Lenis && hasGsap) {
+  lenis = new Lenis({ lerp: .09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((tt) => lenis.raf(tt * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+function go(href) { const el = document.querySelector(href); if (!el) return; lenis ? lenis.scrollTo(href === '#top' ? 0 : el, { duration: 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href')); }));
+
+/* ---------- case studies ---------- */
+document.querySelectorAll('[data-case]').forEach((btn) => { const d = document.getElementById(btn.dataset.case); btn.addEventListener('click', () => { d.showModal(); d.scrollTop = 0; lenis?.stop(); }); });
+document.querySelectorAll('dialog.case').forEach((d) => { d.querySelector('.x').addEventListener('click', () => d.close()); d.addEventListener('close', () => lenis?.start()); });
+
+/* ---------- type motion ---------- */
+function split(el) {
+  const text = el.textContent; el.textContent = '';
+  const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+  const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+  text.split(' ').forEach((w, i) => { if (i) vis.append(' '); const ws = document.createElement('span'); ws.className = 'sw'; for (const c of w) { const cs = document.createElement('span'); cs.className = 'sc'; cs.textContent = c; ws.append(cs); } vis.append(ws); });
+  el.append(sr, vis);
+  return vis.querySelectorAll('.sc');
+}
+if (hasGsap && !reduce) {
+  const blurIn = { yPercent: 60, opacity: 0, filter: 'blur(10px)' };
+  const tl = gsap.timeline({ delay: .3 });
+  tl.from([...split($('.name .l1')), ...split($('.name .l2'))], { ...blurIn, duration: 1.3, stagger: .06, ease: 'expo.out' })
+    .from('.hero .intro, .hero .side, .hud', { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1, stagger: .1, ease: 'power3.out' }, '<.6');
+  gsap.to('.hero .title, .hero .side', { autoAlpha: 0, filter: 'blur(8px)', yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '55% top', scrub: true } });
+  chaps.forEach((ch) => {
+    const h = ch.querySelector('h3'), rest = ch.querySelectorAll('.lede, .facts > div, .readout, .acts, .chap > p.mute');
+    const tl2 = gsap.timeline({ scrollTrigger: { trigger: ch, start: 'top 62%' } });
+    tl2.from(split(h), { ...blurIn, duration: 1, stagger: .025, ease: 'expo.out' });
+    if (rest.length) tl2.from(rest, { autoAlpha: 0, y: 18, filter: 'blur(6px)', duration: .9, stagger: .08, ease: 'power3.out' }, '<.25');
+  });
+  const words = $('#statement').textContent.split(' ');
+  $('#statement').innerHTML = words.map((w) => `<span class="wd">${w}</span>`).join(' ');
+  gsap.fromTo('#statement .wd', { opacity: .12 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  gsap.from('.it', { autoAlpha: 0, y: 24, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.more', start: 'top 70%' } });
+  gsap.fromTo('.talk circle', { strokeDashoffset: 308 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.talk', start: 'top 85%', end: 'bottom 40%', scrub: true } });
+  gsap.from(split($('.contact .big')), { ...blurIn, duration: 1.1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: '.talk', start: 'top 75%' } });
+  document.fonts?.ready.then(() => { size(); ScrollTrigger.refresh(); });
+} else {
+  document.fonts?.ready.then(size);
+}
+mq.addEventListener('change', () => { reduce = mq.matches; if (reduce) intro = 1; });
+}
+</script>
 </body>
 </html>
