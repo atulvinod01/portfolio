@@ -16,4 +16,4 @@ Then visit http://localhost:8000.
 
 Hosted on Vercel (project `portfolio`, team CB), domain `atulvinod.com` via Cloudflare DNS. Pushes to `main` deploy to production.
 
-The previous design (three.js portfolio cloud) is tagged `pre-redesign-2026-12-19`.
+The previous design (three.js portfolio cloud) is kept on the branch `pre-redesign-2026-12-19` (commit 6a9099f).
