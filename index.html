@@ -297,9 +297,9 @@ dialog.case::backdrop{background:transparent}
 <section class="more wrap" id="more" aria-labelledby="more-h">
   <div class="sec-head"><h2 id="more-h">Also built</h2><span>Smaller, private or client work</span></div>
   <div class="it"><h3>ROOK</h3><p>A command-line tool that uses AI to speed up bug bounty research.<span>Building now</span></p></div>
-  <div class="it"><h3>Guest log</h3><p>Face recognition for an apartment complex that logs overnight guests so water is billed fairly. It runs on a local server with a local model, so footage stays in the building.<span>Client work, 2026</span></p></div>
+  <div class="it"><h3>ML model study</h3><p>Thirteen models, from logistic regression to a transformer, tested against the swing scanner's own rules on data they hadn't seen. Twelve beat the rules and random forest did best, but once past index changes and slippage were counted, none beat simply holding the Nifty. The twelve now paper trade every weekday from 18 December 2026, on days none of them saw.<span>Python, scikit-learn, LightGBM, PyTorch</span></p></div>
   <div class="it"><h3>Customer map</h3><p>RFM scores for 5,866 customers of a UK online retailer. Champions were a quarter of customers and 69% of revenue. <a class="ul" href="https://github.com/atulvinod01/E-CommerceSalesAnalysis" target="_blank" rel="noopener">Source</a><span>Python, SQLite, pandas</span></p></div>
-  <div class="it"><h3>Hair oil launch</h3><p>Freelance, August 2024 to February 2025: a data pipeline over online consumer discussions, with scoring and dashboards that ranked where a new hair oil could launch.<span>Client work</span></p></div>
+  <div class="it"><h3>Gap</h3><p>Give it a product or market and it reads Reddit and Hacker News, pulls the recurring complaints out of the negative threads and scores the idea out of 100 on pain, competitor weakness, discussion volume and timing. <a class="ul" href="https://github.com/atulvinod01/Gap" target="_blank" rel="noopener">Source</a><span>Python, Reflex, scikit-learn</span></p></div>
 </section>
 
 <section class="about wrap" id="about" aria-labelledby="about-h">
@@ -490,16 +490,16 @@ const rect = (s, cx, cy, w, h, n, b, a = 0) => { for (let k = 0; k < n; k++) { l
 /* 0: network of everything built */
 const NODES = [
   ['RecoverOps', -1.6, 1.0, .6, '#c-rec'], ['Vane', -2.5, -.3, -.8, '#c-vane'], ['AgentDesk', -.6, 1.9, -.7, '#c-desk'],
-  ['ROOK', -1.1, -1.5, 1.1, '#more'], ['Guest log', -.3, .1, -1.7, '#more'],
+  ['ROOK', -1.1, -1.5, 1.1, '#more'], ['ML model study', -.3, .1, -1.7, '#more'],
   ['Swing scanner', 1.7, 1.2, .4, '#c-scan'], ['Risk engine', 2.5, -.5, -.6, '#c-risk'], ['Portfolio lab', 1.0, -1.6, -.2, '#c-port'], ['Customer map', 2.0, .5, 1.7, '#more'],
 ];
 const EDGES = [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [0, 4], [3, 4], [1, 4], [4, 7], [5, 6], [5, 7], [6, 7], [6, 8], [7, 8], [5, 8], [0, 6], [2, 5]];
 const NET = makeShape(small ? 3.75 : 3.4, true, (s) => {
-  NODES.forEach(([, x, y, z], k) => { const agent = k < 5; for (let j = 0; j < (small ? 55 : 80); j++) { const r = .2 * Math.cbrt(rand()), th = rand() * 6.283, ph = Math.acos(2 * rand() - 1); s.put(x + r * Math.sin(ph) * Math.cos(th), y + r * Math.sin(ph) * Math.sin(th), z + r * Math.cos(ph), agent ? 1 : .9, agent ? 2 : 3); } });
+  NODES.forEach(([, x, y, z], k) => { const agent = k < 4; for (let j = 0; j < (small ? 55 : 80); j++) { const r = .2 * Math.cbrt(rand()), th = rand() * 6.283, ph = Math.acos(2 * rand() - 1); s.put(x + r * Math.sin(ph) * Math.cos(th), y + r * Math.sin(ph) * Math.sin(th), z + r * Math.cos(ph), agent ? 1 : .9, agent ? 2 : 3); } });
   EDGES.forEach(([a, b]) => { const A = NODES[a], B = NODES[b]; for (let j = 0; j < (small ? 26 : 40); j++) { const u = rand(); s.put(lerp(A[1], B[1], u) + jit(.03), lerp(A[2], B[2], u) + jit(.03), lerp(A[3], B[3], u) + jit(.03), .26); } });
   s.flow(EDGES.length * 3, (k, t) => { const e = EDGES[k % EDGES.length], A = NODES[e[0]], B = NODES[e[1]], rev = (k / EDGES.length | 0) % 2; let u = frac(t * .22 + k * .618); if (rev) u = 1 - u; return [lerp(A[1], B[1], u), lerp(A[2], B[2], u), lerp(A[3], B[3], u), 1, 1]; });
   repeat(small ? 160 : 300, () => { const r = 3.2 + rand() * 1.6, th = rand() * 6.283, ph = Math.acos(2 * rand() - 1); s.put(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th) * .7, r * Math.cos(ph), .14); });
-  NODES.forEach(([t, x, y, z, href], k) => s.labels.push({ t, x, y: y + .36, z, cls: k < 5 ? 'c node' : 'c node da', href }));
+  NODES.forEach(([t, x, y, z, href], k) => s.labels.push({ t, x, y: y + .36, z, cls: k < 4 ? 'c node' : 'c node da', href }));
 });
 function repeat(n, f) { for (let k = 0; k < n; k++) f(k); }
 
