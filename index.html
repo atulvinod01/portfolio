@@ -67,17 +67,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lab.node:hover{color:var(--glass)}.lab.node.da:hover{color:var(--dusk)}
 
 .hero{position:relative;height:var(--pin-h);margin-top:calc(-1 * var(--pin-h));z-index:2;pointer-events:none}
-.hero .title{position:absolute;left:calc(var(--m) + 4vw);bottom:max(11vh,calc(var(--m) + 64px));display:grid;row-gap:clamp(14px,2.4vh,24px);pointer-events:auto}
+.hero .title{position:absolute;left:var(--m);bottom:max(11vh,calc(var(--m) + 64px));display:grid;row-gap:clamp(14px,2.4vh,24px);pointer-events:auto}
 .hero .name{font-size:clamp(4rem,min(11vw,20vh),11rem);line-height:.88;letter-spacing:-.025em;font-weight:300}
 .name .l1,.name .l2{display:block}
-.name .l1{padding-left:.95em}
+.hero .name{margin-left:-.05em}
 .hero .intro{font-size:14.5px;line-height:1.5;max-width:36ch}
 .hero .side{position:absolute;right:var(--m);top:15vh;width:min(250px,40vw);font-size:13px;color:var(--mute);pointer-events:auto}
 .hero .side b span{color:var(--glass)}.hero .side b{display:block;font:400 2.6rem/.95 var(--serif);color:var(--fg);margin-bottom:10px}
 .hero .side p+p{margin-top:10px}
 
 .work{position:relative;z-index:2;pointer-events:none}
-.chap{min-height:var(--pin-h);display:flex;flex-direction:column;justify-content:center;padding:14vh var(--m) 14vh calc(var(--m) + 4vw);max-width:calc(var(--m) + 4vw + 33rem)}
+.chap{min-height:var(--pin-h);display:flex;flex-direction:column;justify-content:center;padding:14vh var(--m);max-width:calc(var(--m) + 34rem)}
 .chap>*{pointer-events:auto}
 .chap h3{font-size:clamp(3rem,6.6vw,6.6rem);line-height:.92;letter-spacing:-.02em;margin-bottom:22px;font-weight:300}
 .chap .lede{font-size:15px;max-width:38ch;margin-bottom:clamp(26px,4.5vh,48px)}
@@ -652,6 +652,7 @@ function buildLabels() {
 function size() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = pin.clientWidth; H = pin.clientHeight;
+  labelEls.forEach((o) => { o.w = 0; });
   cv.width = W * DPR; cv.height = H * DPR;
   layout();
 }
@@ -757,12 +758,24 @@ function frame(now) {
   }
 
   // labels follow the figure
-  const wl = clamp01((intro - .5) * 2);
-  for (const { el, l } of labelEls) {
-    const x1 = l.x * cyR + l.z * syR, z1 = -l.x * syR + l.z * cyR, y2 = l.y * cxR - z1 * sxR, z2 = l.y * sxR + z1 * cxR, per = D / (D - z2);
-    el.style.display = 'block';
-    el.style.transform = `translate(${(view.cx + x1 * view.s * per).toFixed(1)}px,${(view.cy - y2 * view.s * per).toFixed(1)}px)`;
-    el.style.opacity = (wl * (view.rot > .5 ? clamp01(.45 + .55 * (z2 + 3) / 6) : 1)).toFixed(2);
+  // labels follow the figure; when the figure turns, a label that would sit on a nearer one fades out
+  const wl = clamp01((intro - .5) * 2), placed = [];
+  const items = labelEls.map((o) => {
+    const l = o.l, x1 = l.x * cyR + l.z * syR, z1 = -l.x * syR + l.z * cyR, y2 = l.y * cxR - z1 * sxR, z2 = l.y * sxR + z1 * cxR, per = D / (D - z2);
+    return { o, x: view.cx + x1 * view.s * per, y: view.cy - y2 * view.s * per, z2 };
+  }).sort((a, b) => b.z2 - a.z2);
+  for (const it of items) {
+    const { el, l } = it.o;
+    if (el.style.display !== 'block') el.style.display = 'block';
+    if (!it.o.w) { it.o.w = el.offsetWidth; it.o.h = el.offsetHeight; }
+    const w = it.o.w, h = it.o.h, al = l.cls.split(' ')[0], left = al === 'c' ? it.x - w / 2 : al === 'r' ? it.x - w : it.x, top = it.y - h / 2;
+    const fitL = Math.max(6, Math.min(W - w - 6, left)); it.x += fitL - left; const box = [fitL - 4, top - 2, fitL + w + 4, top + h + 2];
+    const hit = view.rot > .5 && placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+    if (!hit) placed.push(box);
+    it.o.vis = (it.o.vis ?? 1) + ((hit ? 0 : 1) - (it.o.vis ?? 1)) * (reduce ? 1 : .2);
+    el.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px)`;
+    el.style.opacity = (wl * it.o.vis * (view.rot > .5 ? clamp01(.45 + .55 * (it.z2 + 3) / 6) : 1)).toFixed(2);
+    el.style.visibility = it.o.vis < .05 ? 'hidden' : 'visible';
   }
 }
 
