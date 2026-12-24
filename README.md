@@ -1,10 +1,13 @@
 # atulvinod.com
 
-Personal site. One static HTML file, no build step.
+Personal site. Static files, no build step.
 
-- `index.html`: markup, styles and script in one file
+- `index.html`: markup and styles
+- `main.js`: the page's script
+- `vendor/`: GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13, copied from npm so no outside script runs on the page
+- `vercel.json`: security headers. The CSP allows scripts from this site only, so inline scripts and CDN scripts are blocked
 - The figure behind the hero and project chapters is a 2D canvas particle field (no WebGL), re-forming into a moving figure for each project: the project network, RecoverOps, Vane, AgentDesk, the swing scanner, the risk engine and the Portfolio lab Monte Carlo cloud.
-- Libraries load from CDNs: GSAP + ScrollTrigger (cdnjs), Lenis (jsdelivr), Cormorant Garamond and Archivo from Google Fonts. The page works without them; only the type motion and smooth scroll are lost.
+- Cormorant Garamond and Archivo load from Google Fonts.
 
 ## Run locally
 
